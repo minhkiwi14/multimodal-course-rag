@@ -1,0 +1,265 @@
+"""Bounded rational comparison for explicitly scoped real scalars.
+
+This detects structural comparison mismatches; it does not prove entailment.
+"""
+import re
+from fractions import Fraction
+from evaluation.baselines.safe_math_expressions_v9 import parse_expression, extract_comparisons
+
+_CONTEXT = re.compile(r'^\s*(?:for|where|assuming|assume|given)\s+real\s+scalars?\s+([A-Za-z][A-Za-z0-9_]*(?:\s*,\s*[A-Za-z][A-Za-z0-9_]*)*)\s+with\s+([^,\n]+),\s*(.+?)\s*$', re.I)
+_COND = re.compile(r'^(.+?)\s*(!=|≠|<=|>=|≤|≥|<|>)\s*(.+)$')
+_ALLOWED = {'<': {-1}, '≤': {-1, 0}, '<=': {-1, 0}, '=': {0}, '>': {1}, '≥': {0, 1}, '>=': {0, 1}}
+_LIMIT = 10**12
+
+class Unknown(Exception):
+    pass
+
+def _clean(p):
+    p = {k: v for k, v in p.items() if v}
+    if len(p) > 128 or any(abs(v.numerator) > _LIMIT or v.denominator > _LIMIT or len(k) > 12 for k, v in p.items()): raise Unknown()
+    return p
+
+def _add(a, b, sign=1):
+    r = dict(a)
+    for k, v in b.items(): r[k] = r.get(k, Fraction(0)) + sign*v
+    return _clean(r)
+
+def _mul(a, b):
+    if len(a)*len(b) > 1024: raise Unknown()
+    r = {}
+    for ka, va in a.items():
+        for kb, vb in b.items():
+            k = tuple(sorted(ka + kb)); r[k] = r.get(k, Fraction(0)) + va*vb
+    return _clean(r)
+
+def _poly(n, variables):
+    if not n: raise Unknown()
+    t = n[0]
+    if t == 'number': return _clean({(): n[1]})
+    if t == 'name' and n[1] in variables: return {(n[1],): Fraction(1)}
+    if t == 'neg': return _mul({(): Fraction(-1)}, _poly(n[1], variables))
+    if t in ('add', 'sub'): return _add(_poly(n[1], variables), _poly(n[2], variables), 1 if t == 'add' else -1)
+    if t == 'mul': return _mul(_poly(n[1], variables), _poly(n[2], variables))
+    if t == 'div' and n[2][0] == 'number' and n[2][1]: return _mul(_poly(n[1], variables), {(): 1/n[2][1]})
+    if t == 'pow' and n[2][1] > 0:
+        result = {(): Fraction(1)}; p = _poly(n[1], variables)
+        for _ in range(int(n[2][1])): result = _mul(result, p)
+        return result
+    raise Unknown()
+
+def _key(p):
+    if not p: raise Unknown()
+    lead = p[sorted(p)[0]]
+    return tuple(sorted((k, v/lead) for k, v in p.items())), (1 if lead > 0 else -1)
+
+def _polynomial_signs(p):
+    """Prove signs for sums of nonnegative even-power monomials."""
+    if not p: return {0}
+    if all(coefficient >= 0 and all(monomial.count(v) % 2 == 0 for v in set(monomial))
+           for monomial, coefficient in p.items()):
+        return {1} if p.get((), 0) > 0 else {0, 1}
+    if all(coefficient <= 0 and all(monomial.count(v) % 2 == 0 for v in set(monomial))
+           for monomial, coefficient in p.items()):
+        return {-1} if p.get((), 0) < 0 else {-1, 0}
+    variables = {v for monomial in p for v in monomial}
+    if len(variables) == 1 and all(len(m) <= 2 for m in p):
+        variable = next(iter(variables))
+        a = p.get((variable, variable), Fraction(0))
+        b = p.get((variable,), Fraction(0))
+        c = p.get((), Fraction(0))
+        if a:
+            discriminant = b*b - 4*a*c
+            if discriminant < 0: return {1 if a > 0 else -1}
+            if discriminant == 0: return {0, 1} if a > 0 else {-1, 0}
+    return {-1, 0, 1}
+
+
+def _context(text):
+    match = _CONTEXT.fullmatch(text)
+    if not match: return None
+    names = tuple(sorted(x.strip() for x in match[1].split(',')))
+    if len(names) > 3 or len(set(names)) != len(names): raise Unknown()
+    conditions = {}; parts = re.split(r'\s+and\s+', match[2], flags=re.I)
+    if len(parts) > 6: raise Unknown()
+    for part in parts:
+        m = _COND.fullmatch(part.strip())
+        if not m: raise Unknown()
+        p = _add(_poly(parse_expression(m[1]), names), _poly(parse_expression(m[3]), names), -1)
+        key, sign = _key(p); op = m[2]
+        allowed = {'!=': {-1, 1}, '≠': {-1, 1}, '>': {1}, '<': {-1},
+                   '>=': {0, 1}, '≥': {0, 1}, '<=': {-1, 0}, '≤': {-1, 0}}[op]
+        if sign < 0: allowed = {-v for v in allowed}
+        conditions[key] = conditions.get(key, {-1, 0, 1}) & allowed
+    for key, allowed in list(conditions.items()):
+        universal = _polynomial_signs(dict(key))
+        allowed &= universal
+        if not allowed: raise Unknown()
+        if allowed == universal: del conditions[key]
+        else: conditions[key] = frozenset(allowed)
+    return names, conditions, match[3]
+
+
+def _affine(p):
+    """Return (variable, coefficient, constant) for one-variable affine polynomials."""
+    variables = {v for monomial in p for v in monomial}
+    if len(variables) != 1 or any(len(m) > 1 for m in p): return None
+    variable = next(iter(variables))
+    return variable, p[(variable,)], p.get((), Fraction(0))
+
+
+def _intervals(conditions):
+    """Canonicalize independent affine bounds and retain nonlinear constraints."""
+    intervals = {}; other = {}
+    for key, allowed in conditions.items():
+        affine = _affine(dict(key))
+        if not affine:
+            other[key] = allowed; continue
+        name, a, b = affine
+        signs = set(allowed) if a > 0 else {-v for v in allowed}
+        point = -b/a
+        state = intervals.setdefault(name, [None, None, set()])
+        lower, upper, excluded = state
+        if signs in ({1}, {0, 1}, {0}):
+            candidate = (point, 0 in signs)
+            if lower is None or candidate[0] > lower[0]: lower = candidate
+            elif candidate[0] == lower[0]: lower = (point, lower[1] and candidate[1])
+        if signs in ({-1}, {-1, 0}, {0}):
+            candidate = (point, 0 in signs)
+            if upper is None or candidate[0] < upper[0]: upper = candidate
+            elif candidate[0] == upper[0]: upper = (point, upper[1] and candidate[1])
+        if signs == {-1, 1}: excluded.add(point)
+        state[:2] = [lower, upper]
+    for name, state in intervals.items():
+        lower, upper, excluded = state
+        if lower and lower[0] in excluded: lower = (lower[0], False)
+        if upper and upper[0] in excluded: upper = (upper[0], False)
+        if lower and upper and (lower[0] > upper[0] or (lower[0] == upper[0] and not (lower[1] and upper[1]))): raise Unknown()
+        excluded = {x for x in excluded if (not lower or x > lower[0]) and (not upper or x < upper[0])}
+        state[:] = [lower, upper, excluded]
+    return intervals, other
+
+
+def _domain_signature(conditions):
+    intervals, other = _intervals(conditions)
+    return (tuple(sorted((name, lower, upper, tuple(sorted(excluded))) for name, (lower, upper, excluded) in intervals.items())),
+            tuple(sorted((key, tuple(sorted(values))) for key, values in other.items())))
+
+
+def _affine_signs(p, conditions):
+    affine = _affine(p)
+    if not affine:
+        if any(len(m) > 1 for m in p): return {-1, 0, 1}
+        intervals, _ = _intervals(conditions)
+        lower = (p.get((), Fraction(0)), True)
+        upper = (p.get((), Fraction(0)), True)
+        for monomial, coefficient in p.items():
+            if not monomial: continue
+            lo, hi, _ = intervals.get(monomial[0], [None, None, set()])
+            low_bound, high_bound = (lo, hi) if coefficient > 0 else (hi, lo)
+            lower = (lower[0] + coefficient*low_bound[0], lower[1] and low_bound[1]) if lower is not None and low_bound is not None else None
+            upper = (upper[0] + coefficient*high_bound[0], upper[1] and high_bound[1]) if upper is not None and high_bound is not None else None
+        positive = upper is None or upper[0] > 0
+        negative = lower is None or lower[0] < 0
+        zero = (lower is None or lower[0] < 0 or (lower[0] == 0 and lower[1])) and (upper is None or upper[0] > 0 or (upper[0] == 0 and upper[1]))
+        return ({1} if positive else set()) | ({-1} if negative else set()) | ({0} if zero else set())
+    name, a, b = affine
+    intervals, _ = _intervals(conditions)
+    lower, upper, excluded = intervals.get(name, [None, None, set()])
+    point = -b/a
+    positive = upper is None or upper[0] > point
+    negative = lower is None or lower[0] < point
+    zero = ((lower is None or point > lower[0] or (point == lower[0] and lower[1]))
+            and (upper is None or point < upper[0] or (point == upper[0] and upper[1])) and point not in excluded)
+    signs = ({1} if positive else set()) | ({-1} if negative else set()) | ({0} if zero else set())
+    return signs if a > 0 else {-x for x in signs}
+
+
+def _signs(n, names, conditions):
+    if not n: raise Unknown()
+    possible = {-1, 0, 1}
+    try:
+        polynomial = _poly(n, names)
+        possible = _polynomial_signs(polynomial) & _affine_signs(polynomial, conditions)
+        if polynomial:
+            key, sign = _key(polynomial)
+            if key in conditions:
+                constrained = set(conditions[key])
+                if sign < 0: constrained = {-v for v in constrained}
+                possible &= constrained
+    except Unknown:
+        pass
+    t = n[0]
+    if t == 'number': structural = {0 if not n[1] else (1 if n[1] > 0 else -1)}
+    elif t == 'name':
+        if n[1] not in names: raise Unknown()
+        structural = {-1, 0, 1}
+    elif t == 'neg': structural = {-v for v in _signs(n[1], names, conditions)}
+    elif t == 'mul' and n[1] == n[2]: structural = {a*a for a in _signs(n[1], names, conditions)}
+    elif t == 'mul': structural = {a*b for a in _signs(n[1], names, conditions) for b in _signs(n[2], names, conditions)}
+    elif t == 'pow' and n[2][1] > 0:
+        exponent = int(n[2][1]); structural = {v**exponent for v in _signs(n[1], names, conditions)}
+    elif t in ('add', 'sub'):
+        left, right = _signs(n[1], names, conditions), _signs(n[2], names, conditions)
+        if t == 'sub': right = {-v for v in right}
+        structural = set()
+        for a in left:
+            for b in right:
+                if a == 0: structural.add(b)
+                elif b == 0 or a == b: structural.add(a)
+                else: structural.update((-1, 0, 1))
+    else: raise Unknown()
+    result = possible & structural
+    if not result: raise Unknown()
+    return result
+
+
+def _nonzero(n, names, conditions):
+    try: return 0 not in _signs(n, names, conditions)
+    except Unknown: return False
+
+def _rational(n, names, conditions):
+    if not n: raise Unknown()
+    t=n[0]; one={(): Fraction(1)}
+    if t in ('number', 'name'): return _poly(n, names), one
+    if t == 'neg':
+        a,b=_rational(n[1],names,conditions); return _mul({(): Fraction(-1)},a),b
+    if t == 'pow':
+        if n[2][1] <= 0: raise Unknown()
+        a,b=_rational(n[1],names,conditions); x,y=one,one
+        for _ in range(int(n[2][1])): x,y=_mul(x,a),_mul(y,b)
+        return x,y
+    if t not in ('add','sub','mul','div'): raise Unknown()
+    a,b=_rational(n[1],names,conditions); c,d=_rational(n[2],names,conditions)
+    if t == 'div':
+        if not _nonzero(n[2], names, conditions): raise Unknown()
+        return _mul(a,d),_mul(b,c)
+    if t == 'mul': return _mul(a,c),_mul(b,d)
+    return _add(_mul(a,d),_mul(c,b),1 if t == 'add' else -1),_mul(b,d)
+
+def _same(a,b,names,conditions):
+    an,ad=_rational(a,names,conditions); bn,bd=_rational(b,names,conditions)
+    return _mul(an,bd) == _mul(bn,ad)
+
+def inspect_scoped(claim, passage):
+    """Return None outside this narrowly scoped extension, otherwise a result."""
+    # Old one-variable exclusions remain with the existing checker.
+    potential = bool(re.search(r'real\s+scalars\s+[^\n]+\bwith\b', claim, re.I) or re.search(r'real\s+scalar\s+[^\n]+\bwith\b[^,\n]*(?:[<>≤≥]|\*|\^)', claim, re.I))
+    if not potential and re.search(r'real\s+scalar\s+([A-Za-z][A-Za-z0-9_]*)\s+with\s+\1\s*(?:!=|≠)\s*0\s*,', claim, re.I):
+        potential = bool(re.search(r'[,][^\n]*(?:\*|\^)', claim))
+    if not potential or '/' not in claim + passage: return None
+    def result(status, issue=None):
+        return {'status': status, 'recognized': 1, 'matched': int(status == 'checked'), 'unmatched': int(status == 'unmatched'), 'ambiguous': int(status == 'partial'), 'unparsed_comparisons': 0, 'shared_nonzero_scalar_assumptions': [], 'shared_real_scalar_exclusions': [], 'notation_normalized': False, 'issues': [issue] if issue else [], 'scoped_rational': True}
+    try:
+        c, s = _context(claim), _context(passage)
+        if not c or not s or c[0] != s[0] or _domain_signature(c[1]) != _domain_signature(s[1]): return result('unmatched')
+        cb, sb = extract_comparisons(c[2]), extract_comparisons(s[2])
+        if len(cb) != 1 or len(sb) != 1: return result('unmatched')
+        if re.sub(r'\s+', '', cb[0]['text']) != re.sub(r'\s+', '', c[2]) or re.sub(r'\s+', '', sb[0]['text']) != re.sub(r'\s+', '', s[2]): return result('unmatched')
+        a,b=cb[0],sb[0]; names,conditions=c[:2]
+        if _same(a['left'],b['left'],names,conditions) and _same(a['right'],b['right'],names,conditions): directions=_ALLOWED[b['relation']]
+        elif _same(a['left'],b['right'],names,conditions) and _same(a['right'],b['left'],names,conditions): directions={-x for x in _ALLOWED[b['relation']]}
+        else: return result('unmatched')
+        if not directions.issubset(_ALLOWED[a['relation']]):
+            return result('checked', {'kind':'bound_direction_not_established', 'claim':a['text'], 'evidence':[b['text']], 'reason':'The cited relation does not establish the requested comparison.'})
+        return result('checked')
+    except (Unknown, ValueError, ZeroDivisionError, RecursionError, KeyError, TypeError): return result('partial')

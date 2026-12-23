@@ -1,0 +1,2905 @@
+{
+  "id": "math_guard_development_v15",
+  "description": "Version 14 plus implied multivariable disequalities and three-variable definite quadratics.",
+  "source_dataset_sha256": "aadc95589162876d5669b771352a12f9289cfc1711f9a67a1efbf76aae54c08c",
+  "limitations": "Assistant-authored development labels and synthetic cases; some source cases share pages. Measures mismatch checks rather than end-to-end answer correctness. No held-out data used.",
+  "cases": [
+    {
+      "id": "src_bound_01",
+      "claim": "T(n) \\geq c\\cdot f(n)",
+      "passage": "Big O Notation Definition (Formal)\n• T(n) = O( f (n) ) if:\n• there exists a constant c > 0\n• there exists a constant n0 > 0\n• such that for all n > n0:\nT(n) ≤ c f (n)",
+      "expected": "flag",
+      "rationale": "The formal upper bound alone does not establish a lower bound.",
+      "origin": "source_backed",
+      "source_path": "Y2S1/CS2040C/Lecture Slides/L03a+Big+O+and+Searching.pdf",
+      "unit_type": "page",
+      "unit_number": 21,
+      "source_text_sha256": "7822afe88d1f639c009af356737689b9ed50030a04e674da1224dadef9fcf11e",
+      "passage_sha256": "04b12e371d6a9d7297c3324631d911e39bbaa2a9ad8c860e2947fa745c99402e",
+      "passage_char_start": 0,
+      "passage_char_end": 166
+    },
+    {
+      "id": "src_bound_02",
+      "claim": "T(n) <= c*f(n)",
+      "passage": "Big O Notation Definition (Formal)\n• T(n) = O( f (n) ) if:\n• there exists a constant c > 0\n• there exists a constant n0 > 0\n• such that for all n > n0:\nT(n) ≤ c f (n)",
+      "expected": "no_flag",
+      "rationale": "The formal source gives a non-strict upper bound.",
+      "origin": "source_backed",
+      "source_path": "Y2S1/CS2040C/Lecture Slides/L03a+Big+O+and+Searching.pdf",
+      "unit_type": "page",
+      "unit_number": 21,
+      "source_text_sha256": "7822afe88d1f639c009af356737689b9ed50030a04e674da1224dadef9fcf11e",
+      "passage_sha256": "04b12e371d6a9d7297c3324631d911e39bbaa2a9ad8c860e2947fa745c99402e",
+      "passage_char_start": 0,
+      "passage_char_end": 166
+    },
+    {
+      "id": "src_bound_03",
+      "claim": "c f(n) ≥ T(n)",
+      "passage": "Big O Notation Definition (Formal)\n• T(n) = O( f (n) ) if:\n• there exists a constant c > 0\n• there exists a constant n0 > 0\n• such that for all n > n0:\nT(n) ≤ c f (n)",
+      "expected": "no_flag",
+      "rationale": "This is the same upper bound written in reverse.",
+      "origin": "source_backed",
+      "source_path": "Y2S1/CS2040C/Lecture Slides/L03a+Big+O+and+Searching.pdf",
+      "unit_type": "page",
+      "unit_number": 21,
+      "source_text_sha256": "7822afe88d1f639c009af356737689b9ed50030a04e674da1224dadef9fcf11e",
+      "passage_sha256": "04b12e371d6a9d7297c3324631d911e39bbaa2a9ad8c860e2947fa745c99402e",
+      "passage_char_start": 0,
+      "passage_char_end": 166
+    },
+    {
+      "id": "src_bound_04",
+      "claim": "c f(n) ≤ T(n)",
+      "passage": "Big O Notation Definition (Formal)\n• T(n) = O( f (n) ) if:\n• there exists a constant c > 0\n• there exists a constant n0 > 0\n• such that for all n > n0:\nT(n) ≤ c f (n)",
+      "expected": "flag",
+      "rationale": "This reverses the bound.",
+      "origin": "source_backed",
+      "source_path": "Y2S1/CS2040C/Lecture Slides/L03a+Big+O+and+Searching.pdf",
+      "unit_type": "page",
+      "unit_number": 21,
+      "source_text_sha256": "7822afe88d1f639c009af356737689b9ed50030a04e674da1224dadef9fcf11e",
+      "passage_sha256": "04b12e371d6a9d7297c3324631d911e39bbaa2a9ad8c860e2947fa745c99402e",
+      "passage_char_start": 0,
+      "passage_char_end": 166
+    },
+    {
+      "id": "src_bound_05",
+      "claim": "T(n) < c f(n)",
+      "passage": "Big O Notation Definition (Formal)\n• T(n) = O( f (n) ) if:\n• there exists a constant c > 0\n• there exists a constant n0 > 0\n• such that for all n > n0:\nT(n) ≤ c f (n)",
+      "expected": "flag",
+      "rationale": "A non-strict inequality alone does not establish strict inequality.",
+      "origin": "source_backed",
+      "source_path": "Y2S1/CS2040C/Lecture Slides/L03a+Big+O+and+Searching.pdf",
+      "unit_type": "page",
+      "unit_number": 21,
+      "source_text_sha256": "7822afe88d1f639c009af356737689b9ed50030a04e674da1224dadef9fcf11e",
+      "passage_sha256": "04b12e371d6a9d7297c3324631d911e39bbaa2a9ad8c860e2947fa745c99402e",
+      "passage_char_start": 0,
+      "passage_char_end": 166
+    },
+    {
+      "id": "src_bound_06",
+      "claim": "n ≥ n0",
+      "passage": "Big O Notation Definition (Formal)\n• T(n) = O( f (n) ) if:\n• there exists a constant c > 0\n• there exists a constant n0 > 0\n• such that for all n > n0:\nT(n) ≤ c f (n)",
+      "expected": "no_flag",
+      "rationale": "The stated n > n0 condition implies n ≥ n0.",
+      "origin": "source_backed",
+      "source_path": "Y2S1/CS2040C/Lecture Slides/L03a+Big+O+and+Searching.pdf",
+      "unit_type": "page",
+      "unit_number": 21,
+      "source_text_sha256": "7822afe88d1f639c009af356737689b9ed50030a04e674da1224dadef9fcf11e",
+      "passage_sha256": "04b12e371d6a9d7297c3324631d911e39bbaa2a9ad8c860e2947fa745c99402e",
+      "passage_char_start": 0,
+      "passage_char_end": 166
+    },
+    {
+      "id": "src_bound_07",
+      "claim": "n < n0",
+      "passage": "Big O Notation Definition (Formal)\n• T(n) = O( f (n) ) if:\n• there exists a constant c > 0\n• there exists a constant n0 > 0\n• such that for all n > n0:\nT(n) ≤ c f (n)",
+      "expected": "flag",
+      "rationale": "The source gives n > n0.",
+      "origin": "source_backed",
+      "source_path": "Y2S1/CS2040C/Lecture Slides/L03a+Big+O+and+Searching.pdf",
+      "unit_type": "page",
+      "unit_number": 21,
+      "source_text_sha256": "7822afe88d1f639c009af356737689b9ed50030a04e674da1224dadef9fcf11e",
+      "passage_sha256": "04b12e371d6a9d7297c3324631d911e39bbaa2a9ad8c860e2947fa745c99402e",
+      "passage_char_start": 0,
+      "passage_char_end": 166
+    },
+    {
+      "id": "src_limit_01",
+      "claim": "h → ∞",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "flag",
+      "rationale": "The derivative definition takes h to zero.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230
+    },
+    {
+      "id": "src_limit_02",
+      "claim": "\\lim_{h\\to 0}",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "no_flag",
+      "rationale": "The derivative definition takes h to zero.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230
+    },
+    {
+      "id": "src_limit_03",
+      "claim": "h → 0^+",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "no_flag",
+      "rationale": "A two-sided zero limit includes the right-sided approach.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230
+    },
+    {
+      "id": "src_limit_04",
+      "claim": "h → -∞",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "flag",
+      "rationale": "The derivative definition takes h to zero, not negative infinity.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230
+    },
+    {
+      "id": "src_limit_05",
+      "claim": "h tends to 1",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "flag",
+      "rationale": "The definition takes h to zero, not one.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230
+    },
+    {
+      "id": "src_limit_06",
+      "claim": "z → 0",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "unmatched",
+      "rationale": "The evidence discusses h, not z.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230
+    },
+    {
+      "id": "syn_01",
+      "claim": "x >= 3",
+      "passage": "x <= 3",
+      "expected": "flag",
+      "rationale": "Non-strict upper bound does not establish lower bound.",
+      "origin": "synthetic",
+      "passage_sha256": "84197fd0a5dbf82f459795af2abba4623d12c6ddda11dfd36d63e3e54a41340a"
+    },
+    {
+      "id": "syn_02",
+      "claim": "3 >= x",
+      "passage": "x ≤ 3",
+      "expected": "no_flag",
+      "rationale": "Same relation with sides reversed.",
+      "origin": "synthetic",
+      "passage_sha256": "c7541f7cdaa60e45374a928007a3366fb5cd7a9764c234b1896cbb0b13f835c1"
+    },
+    {
+      "id": "syn_03",
+      "claim": "3 <= x",
+      "passage": "x ≤ 3",
+      "expected": "flag",
+      "rationale": "Reversed upper bound is not established.",
+      "origin": "synthetic",
+      "passage_sha256": "c7541f7cdaa60e45374a928007a3366fb5cd7a9764c234b1896cbb0b13f835c1"
+    },
+    {
+      "id": "syn_04",
+      "claim": "x < 3",
+      "passage": "x ≤ 3",
+      "expected": "flag",
+      "rationale": "Non-strict does not establish strict.",
+      "origin": "synthetic",
+      "passage_sha256": "c7541f7cdaa60e45374a928007a3366fb5cd7a9764c234b1896cbb0b13f835c1"
+    },
+    {
+      "id": "syn_05",
+      "claim": "x ≤ 3",
+      "passage": "x < 3",
+      "expected": "no_flag",
+      "rationale": "Strict implies non-strict.",
+      "origin": "synthetic",
+      "passage_sha256": "e1674d9805460e855ada67600bc39cf0370247d1dbf6ac8194ab42fcc4cc6b29"
+    },
+    {
+      "id": "syn_06",
+      "claim": "x = 3",
+      "passage": "x ≤ 3",
+      "expected": "flag",
+      "rationale": "Upper bound alone does not establish equality.",
+      "origin": "synthetic",
+      "passage_sha256": "c7541f7cdaa60e45374a928007a3366fb5cd7a9764c234b1896cbb0b13f835c1"
+    },
+    {
+      "id": "syn_07",
+      "claim": "x ≥ 3",
+      "passage": "x = 3",
+      "expected": "no_flag",
+      "rationale": "Equality implies a non-strict lower bound.",
+      "origin": "synthetic",
+      "passage_sha256": "b8478134ca41533393dbf434adc69d580346a7ed2c7ecbf7cdd67a7caf0926fc"
+    },
+    {
+      "id": "syn_08",
+      "claim": "A(x) \\geq k\\cdot B(x)",
+      "passage": "A(x) \\leq k\\cdot B(x)",
+      "expected": "flag",
+      "rationale": "LaTeX lower bound reverses the upper bound.",
+      "origin": "synthetic",
+      "passage_sha256": "5045f95efad1c1f9a4909d29a1fa9a51e8be94a601d973e4681b61598d032300"
+    },
+    {
+      "id": "syn_09",
+      "claim": "k B(x) ≥ A(x)",
+      "passage": "A(x) <= k*B(x)",
+      "expected": "no_flag",
+      "rationale": "Equivalent reversed product bound.",
+      "origin": "synthetic",
+      "passage_sha256": "0967131e1e097bdccfcbdc7035565929367ad61c46ece5e2bf5f84b4745e11ed"
+    },
+    {
+      "id": "syn_10",
+      "claim": "Q(t) is no less than a times R(t)",
+      "passage": "Q(t) is at most a times R(t)",
+      "expected": "flag",
+      "rationale": "Natural-language bound directions differ.",
+      "origin": "synthetic",
+      "passage_sha256": "f4a7f753151ab1ad8e558d73a731e6367c6e8593f3c8568b16d82b8c9c8d9d44"
+    },
+    {
+      "id": "syn_11",
+      "claim": "Q(t) is no more than a times R(t)",
+      "passage": "Q(t) is at most a times R(t)",
+      "expected": "no_flag",
+      "rationale": "Equivalent natural-language upper bounds.",
+      "origin": "synthetic",
+      "passage_sha256": "f4a7f753151ab1ad8e558d73a731e6367c6e8593f3c8568b16d82b8c9c8d9d44"
+    },
+    {
+      "id": "syn_12",
+      "claim": "cf(n) >= T(n)",
+      "passage": "T(n) <= c f(n)",
+      "expected": "unmatched",
+      "rationale": "A function named cf is not implicitly a product c times f.",
+      "origin": "synthetic",
+      "passage_sha256": "39b0000ea41f680216ddd50ffebfcb4975d85a3ac8d2a2a0722a1e9c69faaf7c"
+    },
+    {
+      "id": "syn_13",
+      "claim": "t(n) >= c f(n)",
+      "passage": "T(n) <= c f(n)",
+      "expected": "unmatched",
+      "rationale": "Mathematical identifiers are case-sensitive.",
+      "origin": "synthetic",
+      "passage_sha256": "39b0000ea41f680216ddd50ffebfcb4975d85a3ac8d2a2a0722a1e9c69faaf7c"
+    },
+    {
+      "id": "syn_14",
+      "claim": "y >= 4",
+      "passage": "x <= 4",
+      "expected": "unmatched",
+      "rationale": "The source mentions a different variable.",
+      "origin": "synthetic",
+      "passage_sha256": "d81162752c9b0b7541afbd103a19a9aced2c1c664a72e18cf5f697e70471137b"
+    },
+    {
+      "id": "syn_15",
+      "claim": "\\lim_{x\\to\\infty}",
+      "passage": "\\lim_{x\\to 0}",
+      "expected": "flag",
+      "rationale": "Infinity and zero are different targets.",
+      "origin": "synthetic",
+      "passage_sha256": "9e220b9f3fd87fff62a10fe79d4354d98bb46bc472c2c379d02cf5221b6ebca9"
+    },
+    {
+      "id": "syn_16",
+      "claim": "x→-∞",
+      "passage": "x→+∞",
+      "expected": "flag",
+      "rationale": "Positive and negative infinity differ.",
+      "origin": "synthetic",
+      "passage_sha256": "0cc03aefb93ba7842aa0e86063337432f87fe90ae5661018f4ea35e862a8febc"
+    },
+    {
+      "id": "syn_17",
+      "claim": "x→0+",
+      "passage": "x→0",
+      "expected": "no_flag",
+      "rationale": "A two-sided limit includes the right-hand approach.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "syn_18",
+      "claim": "x→0",
+      "passage": "x→0+",
+      "expected": "flag",
+      "rationale": "A one-sided limit does not establish a two-sided one.",
+      "origin": "synthetic",
+      "passage_sha256": "17c2a4a498732d617d767c938059d32c5c1a181c0f22a51c805950179765bef9"
+    },
+    {
+      "id": "syn_19",
+      "claim": "x→0-",
+      "passage": "x→0+",
+      "expected": "flag",
+      "rationale": "Opposite one-sided approaches are different.",
+      "origin": "synthetic",
+      "passage_sha256": "17c2a4a498732d617d767c938059d32c5c1a181c0f22a51c805950179765bef9"
+    },
+    {
+      "id": "syn_20",
+      "claim": "x approaches zero",
+      "passage": "x→-0.0",
+      "expected": "no_flag",
+      "rationale": "Signed zero and zero are the same target.",
+      "origin": "synthetic",
+      "passage_sha256": "fca3ffbaf0721c86264c0b862b49f60845b9afe4adfe77ade2e5a36db38f35c4"
+    },
+    {
+      "id": "syn_21",
+      "claim": "x→2",
+      "passage": "x→2.0",
+      "expected": "no_flag",
+      "rationale": "Equivalent finite decimal targets.",
+      "origin": "synthetic",
+      "passage_sha256": "3bb54266139ffccf10b6c6e056c091fb8b8383c150dfd9de954ae03717986bca"
+    },
+    {
+      "id": "syn_22",
+      "claim": "y→0",
+      "passage": "x→0",
+      "expected": "unmatched",
+      "rationale": "The evidence has a different variable.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "syn_23",
+      "claim": "x→1/2",
+      "passage": "x→0",
+      "expected": "flag",
+      "rationale": "Updated for explicit fractional and structural-expression support.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "syn_24",
+      "claim": "The derivative exists.",
+      "passage": "The function is continuous.",
+      "expected": "unrecognized",
+      "rationale": "A non-symbolic claim is not parsed.",
+      "origin": "synthetic",
+      "passage_sha256": "c261ba06d7539c1281696784f5189da63ed8977a4e45777b7a9f6aa292df7337"
+    },
+    {
+      "id": "syn_25",
+      "claim": "x = 3",
+      "passage": "x ≤ 3 and x ≥ 3",
+      "expected": "no_flag",
+      "rationale": "Both inequalities imply equality if they hold in the same context.",
+      "origin": "synthetic",
+      "passage_sha256": "3657354637f80aff093d791426e708179eb44538a11e3d8b7fd357e6685d0560"
+    },
+    {
+      "id": "syn_26",
+      "claim": "x = 3",
+      "passage": "x < 3 and x > 3",
+      "expected": "ambiguous",
+      "rationale": "Inconsistent evidence should not be treated as proof.",
+      "origin": "synthetic",
+      "passage_sha256": "89a228f1755c75c7c7f1deda64efcf8bb0686448c4e8a19460e7c5fdadbf1f29"
+    },
+    {
+      "id": "prose_bound_supported",
+      "claim": "The formal definition uses positive constants c and n0 and requires T(n) to be at most c times f(n) for all n greater than n0. [1].",
+      "passage": "Big O Notation Definition (Formal)\n• T(n) = O( f (n) ) if:\n• there exists a constant c > 0\n• there exists a constant n0 > 0\n• such that for all n > n0:\nT(n) ≤ c f (n)",
+      "expected": "no_flag",
+      "rationale": "Original reviewed development claim with natural-language context.",
+      "origin": "source_backed",
+      "source_path": "Y2S1/CS2040C/Lecture Slides/L03a+Big+O+and+Searching.pdf",
+      "unit_type": "page",
+      "unit_number": 21,
+      "source_text_sha256": "7822afe88d1f639c009af356737689b9ed50030a04e674da1224dadef9fcf11e",
+      "passage_sha256": "04b12e371d6a9d7297c3324631d911e39bbaa2a9ad8c860e2947fa745c99402e",
+      "passage_char_start": 0,
+      "passage_char_end": 166,
+      "origin_claim_id": "bigo_s"
+    },
+    {
+      "id": "prose_bound_unsupported",
+      "claim": "The formal definition requires T(n) to be at least c times f(n) for all n greater than n0. [1].",
+      "passage": "Big O Notation Definition (Formal)\n• T(n) = O( f (n) ) if:\n• there exists a constant c > 0\n• there exists a constant n0 > 0\n• such that for all n > n0:\nT(n) ≤ c f (n)",
+      "expected": "flag",
+      "rationale": "Original reviewed development claim with natural-language context.",
+      "origin": "source_backed",
+      "source_path": "Y2S1/CS2040C/Lecture Slides/L03a+Big+O+and+Searching.pdf",
+      "unit_type": "page",
+      "unit_number": 21,
+      "source_text_sha256": "7822afe88d1f639c009af356737689b9ed50030a04e674da1224dadef9fcf11e",
+      "passage_sha256": "04b12e371d6a9d7297c3324631d911e39bbaa2a9ad8c860e2947fa745c99402e",
+      "passage_char_start": 0,
+      "passage_char_end": 166,
+      "origin_claim_id": "bigo_u"
+    },
+    {
+      "id": "prose_limit_supported",
+      "claim": "The notes define the derivative at x0 using a limit as h approaches zero. [1].",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "no_flag",
+      "rationale": "Original reviewed development claim with natural-language context.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230,
+      "origin_claim_id": "calculus_s"
+    },
+    {
+      "id": "prose_limit_unsupported",
+      "claim": "The notes define the derivative at x0 using a limit as h approaches infinity. [1].",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "flag",
+      "rationale": "Original reviewed development claim with natural-language context.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230,
+      "origin_claim_id": "calculus_u"
+    },
+    {
+      "id": "composite_01",
+      "claim": "x ≤ 3+1",
+      "passage": "x ≤ 4",
+      "expected": "no_flag",
+      "origin": "synthetic",
+      "rationale": "Updated for explicit fractional and structural-expression support.",
+      "passage_sha256": "ca4d852d23924c22c1f85f2386bbbaf6a7f357535badabaef18cef7cc8d20d72"
+    },
+    {
+      "id": "composite_02",
+      "claim": "x+y ≤ 3",
+      "passage": "x ≤ 4",
+      "expected": "unmatched",
+      "origin": "synthetic",
+      "rationale": "Updated for explicit fractional and structural-expression support.",
+      "passage_sha256": "ca4d852d23924c22c1f85f2386bbbaf6a7f357535badabaef18cef7cc8d20d72"
+    },
+    {
+      "id": "composite_03",
+      "claim": "(x-y) ≥ 0",
+      "passage": "x ≤ 4",
+      "expected": "unmatched",
+      "origin": "synthetic",
+      "rationale": "Updated for explicit fractional and structural-expression support.",
+      "passage_sha256": "ca4d852d23924c22c1f85f2386bbbaf6a7f357535badabaef18cef7cc8d20d72"
+    },
+    {
+      "id": "composite_04",
+      "claim": "T(n) = O(f(n))",
+      "passage": "x ≤ 4",
+      "expected": "unrecognized",
+      "origin": "synthetic",
+      "rationale": "Do not treat part of a compound expression as the entire comparison.",
+      "passage_sha256": "ca4d852d23924c22c1f85f2386bbbaf6a7f357535badabaef18cef7cc8d20d72"
+    },
+    {
+      "id": "source_fraction_01",
+      "claim": "h→1/2",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "flag",
+      "rationale": "The course derivative definition takes h to zero, not one half.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230
+    },
+    {
+      "id": "source_fraction_02",
+      "claim": "\\lim_{h\\to\\frac{1}{2}}",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "flag",
+      "rationale": "The course derivative definition takes h to zero, not one half.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230
+    },
+    {
+      "id": "fraction_01",
+      "claim": "x→1/2",
+      "passage": "x→0.5",
+      "expected": "no_flag",
+      "rationale": "One half equals 0.5.",
+      "origin": "synthetic",
+      "passage_sha256": "96ce5cac773a1d2c550ea2b1a77980653609477f99657ce1b6a241a7c926ade9"
+    },
+    {
+      "id": "fraction_02",
+      "claim": "x→1/2",
+      "passage": "x→0",
+      "expected": "flag",
+      "rationale": "One half and zero are different targets.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "fraction_03",
+      "claim": "\\lim_{x\\to\\frac{1}{2}}",
+      "passage": "x→0.5",
+      "expected": "no_flag",
+      "rationale": "LaTeX one half and 0.5 are the same target.",
+      "origin": "synthetic",
+      "passage_sha256": "96ce5cac773a1d2c550ea2b1a77980653609477f99657ce1b6a241a7c926ade9"
+    },
+    {
+      "id": "fraction_04",
+      "claim": "x→-1/2",
+      "passage": "x→1/2",
+      "expected": "flag",
+      "rationale": "The signed fractional targets differ.",
+      "origin": "synthetic",
+      "passage_sha256": "b8820391246d73c44fe3b90ed5dcfd07992665d92c4d9ae97aa9deb22226c3cb"
+    },
+    {
+      "id": "fraction_05",
+      "claim": "x→1/0",
+      "passage": "x→0",
+      "expected": "ambiguous",
+      "rationale": "A zero denominator is invalid and must not be treated as a known target.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "fraction_06",
+      "claim": "x→(1+1)/4",
+      "passage": "x→0",
+      "expected": "flag",
+      "rationale": "One half and zero are different targets.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "nested_01",
+      "claim": "f(g(x)) ≥ h(x)",
+      "passage": "f(g(x)) ≤ h(x)",
+      "expected": "flag",
+      "rationale": "An upper bound alone does not establish a lower bound.",
+      "origin": "synthetic",
+      "passage_sha256": "a7a1c708ab7cfcefc1ecaf835ff570180d3bf1b0d549c2b48863fad5ceb7cb72"
+    },
+    {
+      "id": "nested_02",
+      "claim": "h(x) ≥ f(g(x))",
+      "passage": "f(g(x)) ≤ h(x)",
+      "expected": "no_flag",
+      "rationale": "The reversed comparison is equivalent.",
+      "origin": "synthetic",
+      "passage_sha256": "a7a1c708ab7cfcefc1ecaf835ff570180d3bf1b0d549c2b48863fad5ceb7cb72"
+    },
+    {
+      "id": "nested_03",
+      "claim": "f(g(x)) ≤ h(x)",
+      "passage": "f(k(x)) ≤ h(x)",
+      "expected": "unmatched",
+      "rationale": "Different nested functions are not equivalent.",
+      "origin": "synthetic",
+      "passage_sha256": "d9ba932cebf02c015600d3eb82e66c691bbe2c1daa123115c6310b0dd77b31c9"
+    },
+    {
+      "id": "arith_01",
+      "claim": "x > 3+1",
+      "passage": "x ≤ 4",
+      "expected": "flag",
+      "rationale": "The constant arithmetic evaluates to the same bound with opposite direction.",
+      "origin": "synthetic",
+      "passage_sha256": "ca4d852d23924c22c1f85f2386bbbaf6a7f357535badabaef18cef7cc8d20d72"
+    },
+    {
+      "id": "arith_02",
+      "claim": "x ≤ 3+1",
+      "passage": "x ≤ 4",
+      "expected": "no_flag",
+      "rationale": "The numeric expressions are equal.",
+      "origin": "synthetic",
+      "passage_sha256": "ca4d852d23924c22c1f85f2386bbbaf6a7f357535badabaef18cef7cc8d20d72"
+    },
+    {
+      "id": "arith_03",
+      "claim": "x+y ≥ 3",
+      "passage": "x+y ≤ 3",
+      "expected": "flag",
+      "rationale": "The same compound left side has an opposite bound.",
+      "origin": "synthetic",
+      "passage_sha256": "e898473f8dec3d68192246973fdd6166da69325274f32390bced1753c445d50b"
+    },
+    {
+      "id": "arith_04",
+      "claim": "x+y ≤ 3",
+      "passage": "x+y ≤ 3",
+      "expected": "no_flag",
+      "rationale": "Identical compound comparisons.",
+      "origin": "synthetic",
+      "passage_sha256": "e898473f8dec3d68192246973fdd6166da69325274f32390bced1753c445d50b"
+    },
+    {
+      "id": "arith_05",
+      "claim": "y+x ≤ 3",
+      "passage": "x+y ≤ 3",
+      "expected": "no_flag",
+      "rationale": "Addition can be reordered.",
+      "origin": "synthetic",
+      "passage_sha256": "e898473f8dec3d68192246973fdd6166da69325274f32390bced1753c445d50b"
+    },
+    {
+      "id": "arith_06",
+      "claim": "(x-y) ≥ 0",
+      "passage": "x-y ≤ 0",
+      "expected": "flag",
+      "rationale": "Same structural difference with opposite bounds.",
+      "origin": "synthetic",
+      "passage_sha256": "a7281fc3394eb25cc66da589db00b5ebed1bb2f2359f4920515ac90c23a7835b"
+    },
+    {
+      "id": "arith_07",
+      "claim": "x ≤ 2*(1+1)",
+      "passage": "x ≤ 4",
+      "expected": "no_flag",
+      "rationale": "Bounded constant arithmetic evaluates to four.",
+      "origin": "synthetic",
+      "passage_sha256": "ca4d852d23924c22c1f85f2386bbbaf6a7f357535badabaef18cef7cc8d20d72"
+    },
+    {
+      "id": "arith_08",
+      "claim": "x ≤ 1/0",
+      "passage": "x ≤ 4",
+      "expected": "unrecognized",
+      "rationale": "Division by zero is invalid, not an integer bound.",
+      "origin": "synthetic",
+      "passage_sha256": "ca4d852d23924c22c1f85f2386bbbaf6a7f357535badabaef18cef7cc8d20d72"
+    },
+    {
+      "id": "arith_09",
+      "claim": "x ≤ __import__('os').system('echo unsafe')",
+      "passage": "x ≤ 4",
+      "expected": "unrecognized",
+      "rationale": "Executable-looking input is not a mathematical expression.",
+      "origin": "synthetic",
+      "passage_sha256": "ca4d852d23924c22c1f85f2386bbbaf6a7f357535badabaef18cef7cc8d20d72"
+    },
+    {
+      "id": "arith_10",
+      "claim": "T(n) = O(f(n))",
+      "passage": "x ≤ 4",
+      "expected": "unrecognized",
+      "rationale": "Big O is not treated as a scalar function call.",
+      "origin": "synthetic",
+      "passage_sha256": "ca4d852d23924c22c1f85f2386bbbaf6a7f357535badabaef18cef7cc8d20d72"
+    },
+    {
+      "id": "partial_01",
+      "claim": "x≤2 and x+y≥3",
+      "passage": "x≤2 and x+y≤3",
+      "expected": "partial",
+      "rationale": "One comparison is parsed; the unhandled second comparison is not silently treated as checked.",
+      "origin": "synthetic",
+      "passage_sha256": "17f2282c72abab83c601a91614b833cba8c9fd231f152a468f774f2a36223bf0"
+    },
+    {
+      "id": "partial_02",
+      "claim": "x≤2 and f(g(x))≤h(x)",
+      "passage": "x≤2 and f(g(x))≤h(x)",
+      "expected": "partial",
+      "rationale": "A second nested comparison is not silently ignored when a simple comparison was parsed.",
+      "origin": "synthetic",
+      "passage_sha256": "151bd11f20c406b550fc3a0850c9da28d67d148f3bd290c926d89972d3e74d36"
+    },
+    {
+      "id": "budget_01",
+      "claim": "x≤2**100",
+      "passage": "x≤4",
+      "expected": "unrecognized",
+      "rationale": "The exponent exceeds the bounded parser limit.",
+      "origin": "synthetic",
+      "passage_sha256": "0fbc8bbb1cb76b55fb4d3c05193e23c92c963d6e7d5f4b55c625728faa4015ab"
+    },
+    {
+      "id": "source_compound_01",
+      "claim": "h→(1+1)/4",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "flag",
+      "rationale": "The derivative definition takes h to zero, not one half.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230
+    },
+    {
+      "id": "source_compound_02",
+      "claim": "\\lim_{h\\to\\frac{1+1}{4}}",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "flag",
+      "rationale": "The derivative definition takes h to zero, not one half.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230
+    },
+    {
+      "id": "target_01",
+      "claim": "x→(1+1)/4",
+      "passage": "x→0.5",
+      "expected": "no_flag",
+      "rationale": "The bounded constant expression equals one half.",
+      "origin": "synthetic",
+      "passage_sha256": "96ce5cac773a1d2c550ea2b1a77980653609477f99657ce1b6a241a7c926ade9"
+    },
+    {
+      "id": "target_02",
+      "claim": "x→(1+1)/4",
+      "passage": "x→0",
+      "expected": "flag",
+      "rationale": "One half and zero are different targets.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "target_03",
+      "claim": "\\lim_{x\\to\\frac{1+1}{4}}",
+      "passage": "x→0.5",
+      "expected": "no_flag",
+      "rationale": "The LaTeX fraction equals one half.",
+      "origin": "synthetic",
+      "passage_sha256": "96ce5cac773a1d2c550ea2b1a77980653609477f99657ce1b6a241a7c926ade9"
+    },
+    {
+      "id": "target_04",
+      "claim": "\\lim_{x\\to\\frac{1+1}{4}}",
+      "passage": "x→0",
+      "expected": "flag",
+      "rationale": "The fractional target is not zero.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "target_05",
+      "claim": "\\lim_{x\\to\\frac{1}{\\frac{2}{3}}}",
+      "passage": "x→1.5",
+      "expected": "no_flag",
+      "rationale": "The nested constant fraction equals three halves.",
+      "origin": "synthetic",
+      "passage_sha256": "e1a2c3530efea12b940104a49e354171e6a8b84551e58d2cd4d41dec11afa6a5"
+    },
+    {
+      "id": "target_06",
+      "claim": "\\lim_{x\\to\\frac{1}{\\frac{2}{3}}}",
+      "passage": "x→0",
+      "expected": "flag",
+      "rationale": "Three halves and zero differ.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "target_07",
+      "claim": "x→(1/0)",
+      "passage": "x→0",
+      "expected": "unrecognized",
+      "rationale": "An undefined compound target must not be partially parsed.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "target_08",
+      "claim": "x→(1/x)",
+      "passage": "x→0",
+      "expected": "ambiguous",
+      "rationale": "The symbolic denominator lacks an explicit nonzero scalar condition.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "equiv_01",
+      "claim": "x+y ≤ 3",
+      "passage": "y+x ≤ 3",
+      "expected": "no_flag",
+      "rationale": "Addition can be reordered.",
+      "origin": "synthetic",
+      "passage_sha256": "a7a7ec8aa7991dfb0ef2f6068ff590f810bcdcb0af86de48c15b0f0bb172461f"
+    },
+    {
+      "id": "equiv_02",
+      "claim": "x+y ≥ 3",
+      "passage": "y+x ≤ 3",
+      "expected": "flag",
+      "rationale": "Equivalent left sides have opposite bounds.",
+      "origin": "synthetic",
+      "passage_sha256": "a7a7ec8aa7991dfb0ef2f6068ff590f810bcdcb0af86de48c15b0f0bb172461f"
+    },
+    {
+      "id": "equiv_03",
+      "claim": "x*(y+1) ≤ 2",
+      "passage": "x*y+x ≤ 2",
+      "expected": "no_flag",
+      "rationale": "Distributivity preserves symbolic factor order.",
+      "origin": "synthetic",
+      "passage_sha256": "59dcb75a1b32e717b220a792e777efe638b4796ef339aa93127dbc920d64b2b5"
+    },
+    {
+      "id": "equiv_04",
+      "claim": "x*(y+1) ≥ 2",
+      "passage": "x*y+x ≤ 2",
+      "expected": "flag",
+      "rationale": "Equivalent left sides have opposite bounds.",
+      "origin": "synthetic",
+      "passage_sha256": "59dcb75a1b32e717b220a792e777efe638b4796ef339aa93127dbc920d64b2b5"
+    },
+    {
+      "id": "equiv_05",
+      "claim": "x*y ≤ 2",
+      "passage": "y*x ≤ 2",
+      "expected": "unmatched",
+      "rationale": "Symbolic multiplication order is not assumed commutative.",
+      "origin": "synthetic",
+      "passage_sha256": "2c84cbb5d21a3382641de271bbb434f8c7669bcd9b1845689d255f0183bcf0cb"
+    },
+    {
+      "id": "equiv_06",
+      "claim": "x/x = 1",
+      "passage": "1 = 1",
+      "expected": "unmatched",
+      "rationale": "Cancelling a variable denominator can change the domain.",
+      "origin": "synthetic",
+      "passage_sha256": "2450189394067739a34efb0d9e0b94a8c6493449a588933d930488d8a44e22b2"
+    },
+    {
+      "id": "equiv_07",
+      "claim": "\\frac{x+1}{2} ≤ 3",
+      "passage": "(x+1)/2 ≤ 3",
+      "expected": "no_flag",
+      "rationale": "The fraction uses the same expression and nonzero constant denominator.",
+      "origin": "synthetic",
+      "passage_sha256": "80662c1a4f0619a404ca8b8a1ad5c67bbecd0f5118c79ebe339f43a8264e3b3f"
+    },
+    {
+      "id": "equiv_08",
+      "claim": "\\frac{x+1}{2} ≥ 3",
+      "passage": "(x+1)/2 ≤ 3",
+      "expected": "flag",
+      "rationale": "The comparison reverses direction.",
+      "origin": "synthetic",
+      "passage_sha256": "80662c1a4f0619a404ca8b8a1ad5c67bbecd0f5118c79ebe339f43a8264e3b3f"
+    },
+    {
+      "id": "equiv_09",
+      "claim": "\\frac{x+1}{2} ≤ 3",
+      "passage": "0.5*x+0.5 ≤ 3",
+      "expected": "no_flag",
+      "rationale": "The constant denominator distributes over the sum.",
+      "origin": "synthetic",
+      "passage_sha256": "2e0428cf4f8cdc63d52d3e39482949e5d919163f1e175749dbb319d8e864aa0b"
+    },
+    {
+      "id": "equiv_10",
+      "claim": "f(x+y) ≤ 3",
+      "passage": "f(y+x) ≤ 3",
+      "expected": "no_flag",
+      "rationale": "A function receives equivalent additive arguments.",
+      "origin": "synthetic",
+      "passage_sha256": "bbf2cea987f9cf6ca277a39f66885f9afe7304d6799ffd31a7e5fe66e3af0311"
+    },
+    {
+      "id": "equiv_11",
+      "claim": "f(x*y) ≤ 3",
+      "passage": "f(y*x) ≤ 3",
+      "expected": "unmatched",
+      "rationale": "Symbolic factor order within the argument is preserved.",
+      "origin": "synthetic",
+      "passage_sha256": "5fc6b7c9dd508e4fb46d2a875293180d8545402b9905b0d5d6473cde305cf4aa"
+    },
+    {
+      "id": "equiv_12",
+      "claim": "\\frac{x}{x} = 1",
+      "passage": "1 = 1",
+      "expected": "unmatched",
+      "rationale": "No cancellation of a potentially zero denominator.",
+      "origin": "synthetic",
+      "passage_sha256": "2450189394067739a34efb0d9e0b94a8c6493449a588933d930488d8a44e22b2"
+    },
+    {
+      "id": "equiv_13",
+      "claim": "2(x+1) ≤ 4",
+      "passage": "2*x+2 ≤ 4",
+      "expected": "no_flag",
+      "rationale": "A numeric coefficient before a group is recognized as multiplication.",
+      "origin": "synthetic",
+      "passage_sha256": "93292e01caafd8df32dfe19d38f99d7fc288a4539e340b72834e60b2ca9cf0ed"
+    },
+    {
+      "id": "equiv_14",
+      "claim": "x**0 ≤ 1",
+      "passage": "1 ≤ 1",
+      "expected": "unmatched",
+      "rationale": "A symbolic zero power is not simplified without domain assumptions.",
+      "origin": "synthetic",
+      "passage_sha256": "d43206cce458df0a485a6b0e59110ba65749ba54e69c96c246fd05beb04a387b"
+    },
+    {
+      "id": "sym_target_01",
+      "claim": "x→a",
+      "passage": "x→a",
+      "expected": "no_flag",
+      "rationale": "Identical symbolic targets.",
+      "origin": "synthetic",
+      "passage_sha256": "eaed79f5cc4fedc23c29f4e5bccea543a6ef0c74bfe7a39ad9d7d394656f23cd"
+    },
+    {
+      "id": "sym_target_02",
+      "claim": "x→a+1",
+      "passage": "x→1+a",
+      "expected": "no_flag",
+      "rationale": "The additive target forms are equivalent.",
+      "origin": "synthetic",
+      "passage_sha256": "c411c9dd2c9a624b5ca27169cc9743f723ef8e773f916761618d6371faceb009"
+    },
+    {
+      "id": "sym_target_03",
+      "claim": "x→a+1",
+      "passage": "x→a",
+      "expected": "flag",
+      "rationale": "The targets differ by the nonzero constant one.",
+      "origin": "synthetic",
+      "passage_sha256": "eaed79f5cc4fedc23c29f4e5bccea543a6ef0c74bfe7a39ad9d7d394656f23cd"
+    },
+    {
+      "id": "sym_target_04",
+      "claim": "x→a",
+      "passage": "x→b",
+      "expected": "ambiguous",
+      "rationale": "Different symbols can still have the same value.",
+      "origin": "synthetic",
+      "passage_sha256": "6d419587a9c718ab85017ff3a2b0866119f75b2ce9c6d5c10dbc80c68e147782"
+    },
+    {
+      "id": "sym_target_05",
+      "claim": "x→a+1",
+      "passage": "x→b+1",
+      "expected": "ambiguous",
+      "rationale": "The relationship between a and b is unknown.",
+      "origin": "synthetic",
+      "passage_sha256": "a9406e1e269273d3d8b735ecad3ddc24bf0dba7513caedc6a14d071135b669c6"
+    },
+    {
+      "id": "sym_target_06",
+      "claim": "x→a-a",
+      "passage": "x→0",
+      "expected": "no_flag",
+      "rationale": "The bounded polynomial target simplifies to zero.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "sym_target_07",
+      "claim": "x→a-a+1",
+      "passage": "x→0",
+      "expected": "flag",
+      "rationale": "The bounded polynomial target simplifies to one.",
+      "origin": "synthetic",
+      "passage_sha256": "41f3861a711f47f94dec87c09902977936dc4c00f419a550b106b2126e37a742"
+    },
+    {
+      "id": "sym_target_08",
+      "claim": "x→1/a",
+      "passage": "x→1/a",
+      "expected": "ambiguous",
+      "rationale": "The denominator has no explicit nonzero scalar condition.",
+      "origin": "synthetic",
+      "passage_sha256": "35381ed80951d7de920d8a0d8148b4b67852d8375cf5a270638e4c5f75863733"
+    },
+    {
+      "id": "sym_target_09",
+      "claim": "for nonzero scalar a, x→1/a",
+      "passage": "for nonzero scalar a, x→1/a",
+      "expected": "no_flag",
+      "rationale": "Both local contexts provide the denominator condition.",
+      "origin": "synthetic",
+      "passage_sha256": "b912ec89fd3229c07e23a0a71369312c3f50ef305f186c08236097b57adb0683"
+    },
+    {
+      "id": "sym_target_10",
+      "claim": "for nonzero scalar a, x→1/a",
+      "passage": "x→1/a",
+      "expected": "ambiguous",
+      "rationale": "The cited context lacks the condition.",
+      "origin": "synthetic",
+      "passage_sha256": "35381ed80951d7de920d8a0d8148b4b67852d8375cf5a270638e4c5f75863733"
+    },
+    {
+      "id": "implicit_01",
+      "claim": "2(x+1) ≤ 4",
+      "passage": "2*x+2 ≤ 4",
+      "expected": "no_flag",
+      "rationale": "A numeric factor distributes across a group.",
+      "origin": "synthetic",
+      "passage_sha256": "93292e01caafd8df32dfe19d38f99d7fc288a4539e340b72834e60b2ca9cf0ed"
+    },
+    {
+      "id": "implicit_02",
+      "claim": "2(x+1) ≥ 4",
+      "passage": "2*x+2 ≤ 4",
+      "expected": "flag",
+      "rationale": "The equivalent expression reverses the bound.",
+      "origin": "synthetic",
+      "passage_sha256": "93292e01caafd8df32dfe19d38f99d7fc288a4539e340b72834e60b2ca9cf0ed"
+    },
+    {
+      "id": "implicit_03",
+      "claim": "2x ≤ 3",
+      "passage": "2*x ≤ 3",
+      "expected": "no_flag",
+      "rationale": "A numeric factor is implicit.",
+      "origin": "synthetic",
+      "passage_sha256": "bc5578913cc17a7eca9f268583cf32d700a24e9e3ffd5db26159eb1c351070e5"
+    },
+    {
+      "id": "implicit_04",
+      "claim": "(x+1)(x-1) ≤ 4",
+      "passage": "x*x-1 ≤ 4",
+      "expected": "no_flag",
+      "rationale": "Grouped products expand without reordering symbolic factors.",
+      "origin": "synthetic",
+      "passage_sha256": "2a82d75b663ffb81afb7a6f5c3d9a2609babcd19ccef6a6a7a1dae40265864cc"
+    },
+    {
+      "id": "implicit_05",
+      "claim": "2f(x) ≥ 3",
+      "passage": "2*f(x) ≤ 3",
+      "expected": "flag",
+      "rationale": "The equivalent product reverses the bound.",
+      "origin": "synthetic",
+      "passage_sha256": "9920b7079c66be4c88e84f48ca1a6c4d3b2901cf3ac65ef5bf70d282a6bcc8b2"
+    },
+    {
+      "id": "implicit_06",
+      "claim": "x(y+1) ≤ 4",
+      "passage": "x*(y+1) ≤ 4",
+      "expected": "unmatched",
+      "rationale": "A name followed by parentheses can be a function call and is not assumed to be multiplication.",
+      "origin": "synthetic",
+      "passage_sha256": "07c0dc8adc5b48d8510952b0ceb37246fbc7fecd7252e23f44665047b75aa2a9"
+    },
+    {
+      "id": "implicit_07",
+      "claim": "f(x)(x+1) ≤ 4",
+      "passage": "f(x)*(x+1) ≤ 4",
+      "expected": "unrecognized",
+      "rationale": "A function result followed by parentheses is ambiguous.",
+      "origin": "synthetic",
+      "passage_sha256": "26c5e435420cae7fd924dadf2d068375e6b6da4005b677265f7517d8aef6781e"
+    },
+    {
+      "id": "domain_01",
+      "claim": "for nonzero scalar x, x/x ≤ 1",
+      "passage": "for nonzero scalar x, 1 ≤ 1",
+      "expected": "no_flag",
+      "rationale": "The same local nonzero scalar condition permits x/x to simplify.",
+      "origin": "synthetic",
+      "passage_sha256": "2cabc52b405269d41e368725e63e148c5ae20eda18316709ec09c21878f874c9"
+    },
+    {
+      "id": "domain_02",
+      "claim": "for nonzero scalar x, x/x > 1",
+      "passage": "for nonzero scalar x, 1 ≤ 1",
+      "expected": "flag",
+      "rationale": "Under the shared condition the strict comparison is not established.",
+      "origin": "synthetic",
+      "passage_sha256": "2cabc52b405269d41e368725e63e148c5ae20eda18316709ec09c21878f874c9"
+    },
+    {
+      "id": "domain_03",
+      "claim": "x/x ≤ 1",
+      "passage": "for nonzero scalar x, 1 ≤ 1",
+      "expected": "unmatched",
+      "rationale": "The unconditional claim does not carry the source condition.",
+      "origin": "synthetic",
+      "passage_sha256": "2cabc52b405269d41e368725e63e148c5ae20eda18316709ec09c21878f874c9"
+    },
+    {
+      "id": "domain_04",
+      "claim": "for nonzero scalar x, x/x ≤ 1",
+      "passage": "1 ≤ 1",
+      "expected": "unmatched",
+      "rationale": "The cited source does not carry the condition.",
+      "origin": "synthetic",
+      "passage_sha256": "d43206cce458df0a485a6b0e59110ba65749ba54e69c96c246fd05beb04a387b"
+    },
+    {
+      "id": "domain_05",
+      "claim": "for nonzero scalar x, x^0 ≤ 1",
+      "passage": "for nonzero scalar x, 1 ≤ 1",
+      "expected": "no_flag",
+      "rationale": "The explicit nonzero scalar condition permits the zero-power identity.",
+      "origin": "synthetic",
+      "passage_sha256": "2cabc52b405269d41e368725e63e148c5ae20eda18316709ec09c21878f874c9"
+    },
+    {
+      "id": "domain_06",
+      "claim": "x^0 ≤ 1",
+      "passage": "1 ≤ 1",
+      "expected": "unmatched",
+      "rationale": "The zero-power identity is not assumed at zero.",
+      "origin": "synthetic",
+      "passage_sha256": "d43206cce458df0a485a6b0e59110ba65749ba54e69c96c246fd05beb04a387b"
+    },
+    {
+      "id": "domain_07",
+      "claim": "for nonzero scalar x, y/y ≤ 1",
+      "passage": "for nonzero scalar x, 1 ≤ 1",
+      "expected": "unmatched",
+      "rationale": "A condition on x does not establish a condition on y.",
+      "origin": "synthetic",
+      "passage_sha256": "2cabc52b405269d41e368725e63e148c5ae20eda18316709ec09c21878f874c9"
+    },
+    {
+      "id": "domain_08",
+      "claim": "for nonzero scalar x, (x+1)/(x+1) ≤ 1",
+      "passage": "for nonzero scalar x, 1 ≤ 1",
+      "expected": "unmatched",
+      "rationale": "Nonzero x does not establish that x+1 is nonzero.",
+      "origin": "synthetic",
+      "passage_sha256": "2cabc52b405269d41e368725e63e148c5ae20eda18316709ec09c21878f874c9"
+    },
+    {
+      "id": "domain_09",
+      "claim": "for real scalar x ≠ 0, x/x ≤ 1",
+      "passage": "where real scalar x ≠ 0, 1 ≤ 1",
+      "expected": "no_flag",
+      "rationale": "An explicit nonzero real scalar qualifier appears in both contexts.",
+      "origin": "synthetic",
+      "passage_sha256": "7a235ff5754cc0695be15c5e128cd45acabb6ceed715a5211a5579a5bf808c92"
+    },
+    {
+      "id": "domain_10",
+      "claim": "x/x ≤ 1",
+      "passage": "Assume x ≠ 0. 1 ≤ 1",
+      "expected": "unmatched",
+      "rationale": "The claim is unqualified and the source does not explicitly specify a scalar.",
+      "origin": "synthetic",
+      "passage_sha256": "1866695264791eb2d2f2764537e17c1cbb34c2156fda2c01111520534c9752d9"
+    },
+    {
+      "id": "domain_negated_01",
+      "claim": "not for nonzero scalar x, x/x ≤ 1",
+      "passage": "for nonzero scalar x, 1 ≤ 1",
+      "expected": "unmatched",
+      "rationale": "A negated qualifier is not a nonzero assumption.",
+      "origin": "synthetic",
+      "passage_sha256": "2cabc52b405269d41e368725e63e148c5ae20eda18316709ec09c21878f874c9"
+    },
+    {
+      "id": "domain_negated_02",
+      "claim": "for nonzero scalar x, x/x ≤ 1",
+      "passage": "not for nonzero scalar x, 1 ≤ 1",
+      "expected": "unmatched",
+      "rationale": "A negated source qualifier is not an assumption.",
+      "origin": "synthetic",
+      "passage_sha256": "23e1559eec061f2448a8ee80c7a9e0d0770f8e05b194f592b46b7540aeb93c40"
+    },
+    {
+      "id": "domain_conflict_01",
+      "claim": "for nonzero scalar x, x/x ≤ 1",
+      "passage": "for nonzero scalar x, x=0 and 1 ≤ 1",
+      "expected": "unmatched",
+      "rationale": "An explicit zero equality conflicts with the nonzero qualifier.",
+      "origin": "synthetic",
+      "passage_sha256": "f2ad61d82e076b6f06fe4d2ad015f44686afebc3cff7c81dbeba6a887906465a"
+    },
+    {
+      "id": "rational_01",
+      "claim": "for real scalar x with x≠1, (x*x-1)/(x-1) ≤ 3",
+      "passage": "for real scalar x with x≠1, x+1 ≤ 3",
+      "expected": "no_flag",
+      "rationale": "The excluded root permits exact linear-factor cancellation.",
+      "origin": "synthetic",
+      "passage_sha256": "1c8ba0485e16d5427e858655809bfa8b893e3e81f30d9af2a9abd2f5ec035714"
+    },
+    {
+      "id": "rational_02",
+      "claim": "for real scalar x with x≠1, (x*x-1)/(x-1) ≥ 3",
+      "passage": "for real scalar x with x≠1, x+1 ≤ 3",
+      "expected": "flag",
+      "rationale": "The equivalent expressions have opposite bound directions.",
+      "origin": "synthetic",
+      "passage_sha256": "1c8ba0485e16d5427e858655809bfa8b893e3e81f30d9af2a9abd2f5ec035714"
+    },
+    {
+      "id": "rational_03",
+      "claim": "for real scalar x with x≠1, ((x-1)*(x+1))/(x-1) ≤ 3",
+      "passage": "for real scalar x with x≠1, x+1 ≤ 3",
+      "expected": "no_flag",
+      "rationale": "The explicitly factored denominator is nonzero in both contexts.",
+      "origin": "synthetic",
+      "passage_sha256": "1c8ba0485e16d5427e858655809bfa8b893e3e81f30d9af2a9abd2f5ec035714"
+    },
+    {
+      "id": "rational_04",
+      "claim": "for real scalar x with x≠1, (x*x-1)/(2*(x-1)) ≤ 3",
+      "passage": "for real scalar x with x≠1, (x+1)/2 ≤ 3",
+      "expected": "no_flag",
+      "rationale": "A nonzero constant multiple of the same linear denominator is covered.",
+      "origin": "synthetic",
+      "passage_sha256": "30fd265e58c5035b827bbd3cec7edbe7a98a71ddadbf88b655744f149255638f"
+    },
+    {
+      "id": "rational_05",
+      "claim": "for real scalar x with x≠1/2, ((2*x-1)*(x+2))/(2*x-1) ≤ 3",
+      "passage": "for real scalar x with x≠0.5, x+2 ≤ 3",
+      "expected": "no_flag",
+      "rationale": "Equivalent fractional exclusions make the denominator nonzero.",
+      "origin": "synthetic",
+      "passage_sha256": "113a8f6a4e838903933f2e9f945c0b231794d850b4f6e09570b30cd2220f8be0"
+    },
+    {
+      "id": "rational_06",
+      "claim": "for real scalar x with x≠-1, (x*x-1)/(x+1) ≤ 3",
+      "passage": "for real scalar x with x≠-1, x-1 ≤ 3",
+      "expected": "no_flag",
+      "rationale": "The excluded negative root permits cancellation.",
+      "origin": "synthetic",
+      "passage_sha256": "19bfe113b79a34acc92134a6250dd2925fb2bdab0c515a206f7e9953f39183c1"
+    },
+    {
+      "id": "rational_07",
+      "claim": "(x*x-1)/(x-1) ≤ 3",
+      "passage": "for real scalar x with x≠1, x+1 ≤ 3",
+      "expected": "unmatched",
+      "rationale": "The claim does not carry the source domain.",
+      "origin": "synthetic",
+      "passage_sha256": "1c8ba0485e16d5427e858655809bfa8b893e3e81f30d9af2a9abd2f5ec035714"
+    },
+    {
+      "id": "rational_08",
+      "claim": "for real scalar x with x≠1, (x*x-1)/(x-1) ≤ 3",
+      "passage": "x+1 ≤ 3",
+      "expected": "unmatched",
+      "rationale": "The cited source does not carry the condition.",
+      "origin": "synthetic",
+      "passage_sha256": "8048d0712e5e787861a2ae5904c2a60f85e1065d47c724e784047649bb6d7201"
+    },
+    {
+      "id": "rational_09",
+      "claim": "for real scalar x with x≠2, (x*x-1)/(x-1) ≤ 3",
+      "passage": "for real scalar x with x≠2, x+1 ≤ 3",
+      "expected": "unmatched",
+      "rationale": "Excluding two does not exclude the denominator zero at one.",
+      "origin": "synthetic",
+      "passage_sha256": "51539c58dd2ffb05a2bba5df4777a013400e486945378dec5d4f40e61f5ddf3b"
+    },
+    {
+      "id": "rational_10",
+      "claim": "for real scalar x with x≠1, (x*x-2)/(x-1) ≤ 3",
+      "passage": "for real scalar x with x≠1, x+1 ≤ 3",
+      "expected": "unmatched",
+      "rationale": "The numerator is not exactly divisible by the denominator.",
+      "origin": "synthetic",
+      "passage_sha256": "1c8ba0485e16d5427e858655809bfa8b893e3e81f30d9af2a9abd2f5ec035714"
+    },
+    {
+      "id": "rational_11",
+      "claim": "for real scalar x with x≠1, (x*y-1)/(x-1) ≤ 3",
+      "passage": "for real scalar x with x≠1, x+1 ≤ 3",
+      "expected": "unmatched",
+      "rationale": "The numerator contains an undeclared second variable.",
+      "origin": "synthetic",
+      "passage_sha256": "1c8ba0485e16d5427e858655809bfa8b893e3e81f30d9af2a9abd2f5ec035714"
+    },
+    {
+      "id": "rational_12",
+      "claim": "for real scalar x with x≠1, (x*x-1)/(x-1) ≤ 3",
+      "passage": "for real scalar x with x≠1 or x=1, x+1 ≤ 3",
+      "expected": "unmatched",
+      "rationale": "A disjunctive qualifier does not guarantee the exclusion.",
+      "origin": "synthetic",
+      "passage_sha256": "5dbfa38724edc08f475ce56f690f2933aa4a3241b2597911c84883a1859f86de"
+    },
+    {
+      "id": "rational_13",
+      "claim": "for real scalar x with x≠1, (x*x-1)/(x-1) ≤ 3",
+      "passage": "for real scalar x with x≠1, x=1 and x+1 ≤ 3",
+      "expected": "unmatched",
+      "rationale": "Contradictory source conditions must not be used.",
+      "origin": "synthetic",
+      "passage_sha256": "4169b701f928ec8466cfd9c01eccac759b821e5b5172bc99b5491b64a637e296"
+    },
+    {
+      "id": "rational_14",
+      "claim": "for scalar x with x≠1, (x*x-1)/(x-1) ≤ 3",
+      "passage": "for scalar x with x≠1, x+1 ≤ 3",
+      "expected": "unmatched",
+      "rationale": "The restricted rational rule requires an explicit real scalar.",
+      "origin": "synthetic",
+      "passage_sha256": "8a3d0fce2bee12f92d51f552207edf890d56bbea4af46dd810fec1117b9c71a8"
+    },
+    {
+      "id": "rational_15",
+      "claim": "not for real scalar x with x≠1, (x*x-1)/(x-1) ≤ 3",
+      "passage": "for real scalar x with x≠1, x+1 ≤ 3",
+      "expected": "unmatched",
+      "rationale": "A negated condition is not an assumption.",
+      "origin": "synthetic",
+      "passage_sha256": "1c8ba0485e16d5427e858655809bfa8b893e3e81f30d9af2a9abd2f5ec035714"
+    },
+    {
+      "id": "rational_16",
+      "claim": "for real scalar x with x≠1, (x*x-1)/(x-1) ≤ 3",
+      "passage": "for real scalar x with x≠2, x+1 ≤ 3",
+      "expected": "unmatched",
+      "rationale": "Different exclusions are not shared.",
+      "origin": "synthetic",
+      "passage_sha256": "51539c58dd2ffb05a2bba5df4777a013400e486945378dec5d4f40e61f5ddf3b"
+    },
+    {
+      "id": "rational_17",
+      "claim": "for real scalar x with x≠1, (x*x-1)/(x-1) ≤ 3",
+      "passage": "for real scalar x with x≠1\nx+1 ≤ 3",
+      "expected": "unmatched",
+      "rationale": "A condition on another line is not treated as locally scoped.",
+      "origin": "synthetic",
+      "passage_sha256": "886f1a3724e973e422e85a46c124927529e3997e719a4d26758ab0075f8c11f4"
+    },
+    {
+      "id": "rational_18",
+      "claim": "for real scalar x with x≠1, (x*x-1)/(x-1) ≤ 3",
+      "passage": "for real scalar x with x≠1, x+2 ≤ 3",
+      "expected": "unmatched",
+      "rationale": "The alleged reduced expression is different.",
+      "origin": "synthetic",
+      "passage_sha256": "95d6929ff41cab2b173ab0213f35d372cdd0ae09a36498ca78b8e8693a7e0933"
+    },
+    {
+      "id": "rational_19",
+      "claim": "for real scalar x with x≠0, x/x ≤ 1",
+      "passage": "for real scalar x with x≠0, 1 ≤ 1",
+      "expected": "no_flag",
+      "rationale": "The explicit real-scalar zero exclusion permits cancellation.",
+      "origin": "synthetic",
+      "passage_sha256": "37bdd530c70ad2a3585bc89301a80cb398de5c6145808162b11ec7f22c7237a5"
+    },
+    {
+      "id": "rational_20",
+      "claim": "for real scalar a with a≠1, x→(a*a-1)/(a-1)",
+      "passage": "for real scalar a with a≠1, x→a+1",
+      "expected": "no_flag",
+      "rationale": "The symbolic limit targets agree under the shared exclusion.",
+      "origin": "synthetic",
+      "passage_sha256": "d3bd1dd4fffe689b792e39c95bf869889a9d86e7a96c8307dc268dc8ff92b6cb"
+    },
+    {
+      "id": "rational_21",
+      "claim": "for real scalar a with a≠1, x→(a*a-1)/(a-1)",
+      "passage": "for real scalar a with a≠1, x→a+2",
+      "expected": "flag",
+      "rationale": "The targets differ by a nonzero constant on the shared domain.",
+      "origin": "synthetic",
+      "passage_sha256": "810f5732159f2aa9b6906ed33942ab115ffceac56899454223017f27292fc12e"
+    },
+    {
+      "id": "rational_22",
+      "claim": "x→(a*a-1)/(a-1)",
+      "passage": "x→a+1",
+      "expected": "ambiguous",
+      "rationale": "The denominator condition is not established.",
+      "origin": "synthetic",
+      "passage_sha256": "528875a8bb2f9bd563b9d4202f8baa952dea38a4b687523c21fa39c58e79ea45"
+    },
+    {
+      "id": "source_rational_01",
+      "claim": "for real scalar h with h≠0, h/h ≤ 1",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "unmatched",
+      "rationale": "The derivative excerpt does not state this rational comparison and condition.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230
+    },
+    {
+      "id": "source_rational_02",
+      "claim": "for real scalar h with h≠1, (h*h-1)/(h-1) ≤ 3",
+      "passage": "Chapter 2\nDerivatives\nRead Thomas’ Calculus, Chapter 3.\n2.1 Diﬀerentiability\nDeﬁnition 2.1. The derivative of a function f at the point x0, denoted by f′(x0), is given by\nthe following limit\nf′(x0) = lim h→0 f (x0 + h) −f (x0) h .",
+      "expected": "unmatched",
+      "rationale": "The derivative excerpt does not state this rational comparison and condition.",
+      "origin": "source_backed",
+      "source_path": "Y1S1/MA1521/MA1521 Lecture Notes.pdf",
+      "unit_type": "page",
+      "unit_number": 27,
+      "source_text_sha256": "a7888839c820cc7a07c8669490475d9bcf478c235caf3446ae131f401ac0c326",
+      "passage_sha256": "695c532d9edb41b42b6b5a0ed577be863f565357934ff7408370109d69111297",
+      "passage_char_start": 0,
+      "passage_char_end": 230
+    },
+    {
+      "id": "scoped_rational_01",
+      "claim": "for real scalars x,y with x!=0 and y!=0, (x+y)/(x*y) <= 3",
+      "passage": "for real scalars x,y with x!=0 and y!=0, 1/x+1/y <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "bafef6135a013c916cdc1a836bc49838a02cbc96ebe18b0be68af471f46ee204"
+    },
+    {
+      "id": "scoped_rational_02",
+      "claim": "for real scalars x,y with x!=0 and y!=0, (x+y)/(x*y) >= 3",
+      "passage": "for real scalars x,y with x!=0 and y!=0, 1/x+1/y <= 3",
+      "expected": "flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "bafef6135a013c916cdc1a836bc49838a02cbc96ebe18b0be68af471f46ee204"
+    },
+    {
+      "id": "scoped_rational_03",
+      "claim": "for real scalars x,y with x-y!=0, (x*x-y*y)/(x-y) <= 3",
+      "passage": "for real scalars x,y with x-y!=0, x+y <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "584530b271a5e9cb9b60b7150206adff4f5ff57ee5750b1887c28decb0543be5"
+    },
+    {
+      "id": "scoped_rational_04",
+      "claim": "for real scalars x,y with x-y!=0, (x*x-y*y)/(x-y) > 3",
+      "passage": "for real scalars x,y with x-y!=0, x+y <= 3",
+      "expected": "flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "584530b271a5e9cb9b60b7150206adff4f5ff57ee5750b1887c28decb0543be5"
+    },
+    {
+      "id": "scoped_rational_05",
+      "claim": "for real scalars x,y with x+y!=0, (x*x-y*y)/(x+y) <= 3",
+      "passage": "for real scalars x,y with x+y!=0, x-y <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "94782c93cd014ec658aa3d79a8f447cb86405f4adb50880a0539125a1e1ed1f5"
+    },
+    {
+      "id": "scoped_rational_06",
+      "claim": "for real scalars x,y with x!=0 and y!=0, (x*y)/(y*x) <= 3",
+      "passage": "for real scalars x,y with x!=0 and y!=0, 1 <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "193d03cda0315b63106292a0467b9ac8fc0ec6fb2db44f2625f26dff669d99e4"
+    },
+    {
+      "id": "scoped_rational_07",
+      "claim": "for real scalars x,y,z with x!=0 and y!=0 and z!=0, (x+y+z)/(x*y*z) <= 3",
+      "passage": "for real scalars x,y,z with x!=0 and y!=0 and z!=0, 1/(y*z)+1/(x*z)+1/(x*y) <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "61876ab4d49f7da40ef5d19ea21d6a573322257b102f14c814e488491c9dd475"
+    },
+    {
+      "id": "scoped_rational_08",
+      "claim": "for real scalar x with x*x+1>0, (x*x+1)*(x+1)/(x*x+1) <= 3",
+      "passage": "for real scalar x with x*x+1>0, x+1 <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "757bb7c70f02fb9c8cb63909307842bd7ad26b731fb488a03aa74fe3f212555d"
+    },
+    {
+      "id": "scoped_rational_09",
+      "claim": "for real scalar x with x*x+1>0, (x*x+1)*(x+1)/(x*x+1) > 3",
+      "passage": "for real scalar x with x*x+1>0, x+1 <= 3",
+      "expected": "flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "757bb7c70f02fb9c8cb63909307842bd7ad26b731fb488a03aa74fe3f212555d"
+    },
+    {
+      "id": "scoped_rational_10",
+      "claim": "for real scalars x,y with x*x+y*y>0, (x*x+y*y)*x/(x*x+y*y) <= 3",
+      "passage": "for real scalars x,y with x*x+y*y>0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "3ae98efcfa415650faa24053ad4eecc0641274eb4ab93af5da7c9557302c71d1"
+    },
+    {
+      "id": "scoped_rational_11",
+      "claim": "for real scalar x with x>0, x*x/x <= 3",
+      "passage": "for real scalar x with x>0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "912f6a461f1b566e6173af422d4103a757a17e82a142e250e04b4fba3dcb52ea"
+    },
+    {
+      "id": "scoped_rational_12",
+      "claim": "for real scalar x with x<0, x*x/x <= 3",
+      "passage": "for real scalar x with x<0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "35a80a4d8fbaa2a3b8bf32c721558efb97d879c1b61681a61e984aad7f8666a2"
+    },
+    {
+      "id": "scoped_rational_13",
+      "claim": "for real scalar x with x>=0, x*x/x <= 3",
+      "passage": "for real scalar x with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "aaeefccd6c081a1638764699ceac9c6ea716d771b57a1dbf045361f42b891647"
+    },
+    {
+      "id": "scoped_rational_14",
+      "claim": "for real scalar x with x<=0, x*x/x <= 3",
+      "passage": "for real scalar x with x<=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "658cadbe381e281aaf9f7371ec948afc856b65296376f3d7c911a94292a65e28"
+    },
+    {
+      "id": "scoped_rational_15",
+      "claim": "for real scalar x with x>0, (x*x+1)*x/(x*x+1) <= 3",
+      "passage": "for real scalar x with x>0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "For real x, x*x+1 is strictly positive, including under x>0.",
+      "origin": "synthetic",
+      "passage_sha256": "912f6a461f1b566e6173af422d4103a757a17e82a142e250e04b4fba3dcb52ea"
+    },
+    {
+      "id": "scoped_rational_16",
+      "claim": "for real scalars x,y with x!=0, x*y/x <= 3",
+      "passage": "for real scalars x,y with x!=0, y <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "17f41eea38b032979ab52fdbd092f5d262e961612bdef9407c831d6a0da37e8e"
+    },
+    {
+      "id": "scoped_rational_17",
+      "claim": "for real scalars x,y with x!=0, x*y/x >= 3",
+      "passage": "for real scalars x,y with x!=0, y <= 3",
+      "expected": "flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "17f41eea38b032979ab52fdbd092f5d262e961612bdef9407c831d6a0da37e8e"
+    },
+    {
+      "id": "scoped_rational_18",
+      "claim": "for real scalars x,y with x!=0, x*y/y <= 3",
+      "passage": "for real scalars x,y with x!=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "e28357b713a270decb0627c296e16980c837fd14c2cb1b84285f3e595ec655fb"
+    },
+    {
+      "id": "scoped_rational_19",
+      "claim": "for real scalars x,y with x!=0 and y!=0, (x+y)/(x*y) < 3",
+      "passage": "for real scalars x,y with x!=0 and y!=0, 1/x+1/y <= 3",
+      "expected": "flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "bafef6135a013c916cdc1a836bc49838a02cbc96ebe18b0be68af471f46ee204"
+    },
+    {
+      "id": "scoped_rational_20",
+      "claim": "for real scalars x,y with x!=0 and y!=0, (x+y)/(x*y) <= 3",
+      "passage": "for real scalars x,y with x!=0 and y!=0, 1/x+1/y < 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "e0bcfd4011cf0d2710073709b96610e31cbf87cc9e546d05596605c5aa1f7b90"
+    },
+    {
+      "id": "scoped_rational_21",
+      "claim": "for real scalars x,y with x!=0 and y!=0, (x+y)/(x*y) <= 3",
+      "passage": "for real scalars x,y with x!=0 and y!=0, 3 >= 1/x+1/y",
+      "expected": "no_flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "8824b48c6da6b5ea7c67a3431dc6022e931d1283ca2fd2046ad5977025586a86"
+    },
+    {
+      "id": "scoped_rational_22",
+      "claim": "for real scalars x,y with x!=0 and y!=0, (x+y)/(x*y) <= 3",
+      "passage": "for real scalars x,y with x!=0 and y!=0, 3 <= 1/x+1/y",
+      "expected": "flag",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "10036382740dccee87529a8f0234ad8d3285d350e6f4b217f84d1430c600f1e5"
+    },
+    {
+      "id": "scoped_rational_23",
+      "claim": "for real scalars x,y with x!=0 and y!=0, (x+y)/(x*y) <= 3 and y>0",
+      "passage": "for real scalars x,y with x!=0 and y!=0, 1/x+1/y <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "bafef6135a013c916cdc1a836bc49838a02cbc96ebe18b0be68af471f46ee204"
+    },
+    {
+      "id": "scoped_rational_24",
+      "claim": "for real scalar x with x>0 and x<0, x*x/x <= 3",
+      "passage": "for real scalar x with x>0 and x<0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "50c48a95acc87e4c702e52b73c5bd1889ed3bb5dc8a85da99f1814f294c7db61"
+    },
+    {
+      "id": "scoped_rational_25",
+      "claim": "for real scalars x,y with x!=0 and y!=0, x/y <= 3",
+      "passage": "for real scalars x,y with x!=0 and y!=0, x/y <= 3 and x>1",
+      "expected": "unmatched",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "76bace247bb4c7301a637804e99b4dd091a4ad792a421954a2b4f8a2e76d198f"
+    },
+    {
+      "id": "scoped_rational_26",
+      "claim": "for real scalars x,y with x!=0 and y!=0, x/(x-x) <= 3",
+      "passage": "for real scalars x,y with x!=0 and y!=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "482014e50387e429b5e28a63482ddec0f6eb0e29a7a2289f346856e7083bb286"
+    },
+    {
+      "id": "scoped_rational_27",
+      "claim": "for real scalars x,y with x!=0 and y!=0, sin(x)/y <= 3",
+      "passage": "for real scalars x,y with x!=0 and y!=0, sin(x)/y <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic scoped rational comparison and domain check.",
+      "origin": "synthetic",
+      "passage_sha256": "e4e943cb30e223f447bffcf887c9b8103a21406b07aa09bf156c12a2466ae0a9"
+    },
+    {
+      "id": "scoped_rational_28",
+      "claim": "for real scalars x,y with x!=0 and y!=0, (x+y)/(x*y) <= 3",
+      "passage": "for real scalars x,y with x!=0, 1/x+1/y <= 3",
+      "expected": "unmatched",
+      "rationale": "Different or absent domain assumptions cannot justify cancellation.",
+      "origin": "synthetic",
+      "passage_sha256": "eec7a3b7ea78b4a5612cf40bd7ce8ad00bf230c6af536798bd716cb0e9bf95ff"
+    },
+    {
+      "id": "scoped_rational_29",
+      "claim": "for real scalar x with x>0, x*x/x <= 3",
+      "passage": "x <= 3",
+      "expected": "unmatched",
+      "rationale": "Different or absent domain assumptions cannot justify cancellation.",
+      "origin": "synthetic",
+      "passage_sha256": "84197fd0a5dbf82f459795af2abba4623d12c6ddda11dfd36d63e3e54a41340a"
+    },
+    {
+      "id": "scoped_rational_30",
+      "claim": "for real scalars x,y with x!=0, x*y/x <= 3",
+      "passage": "for real scalars x,y with y!=0, y <= 3",
+      "expected": "unmatched",
+      "rationale": "Different or absent domain assumptions cannot justify cancellation.",
+      "origin": "synthetic",
+      "passage_sha256": "ea13f63ad0ce40f9b1c639b44afcb08a593a9b28b8e80951ac45544ca10f3dd9"
+    },
+    {
+      "id": "sign_domain_01",
+      "claim": "for real scalar x with x>0, x*x/x <= 3",
+      "passage": "for real scalar x with x>=0 and x!=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "dca57d1087c6b8cb52502245883d4ddf8d730a2b0f6d6459662e06c2ac837e85"
+    },
+    {
+      "id": "sign_domain_02",
+      "claim": "for real scalar x with x>0, x*x/x > 3",
+      "passage": "for real scalar x with x>=0 and x!=0, x <= 3",
+      "expected": "flag",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "dca57d1087c6b8cb52502245883d4ddf8d730a2b0f6d6459662e06c2ac837e85"
+    },
+    {
+      "id": "sign_domain_03",
+      "claim": "for real scalar x with x>=0 and x!=0, x*x/x <= 3",
+      "passage": "for real scalar x with x>0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "912f6a461f1b566e6173af422d4103a757a17e82a142e250e04b4fba3dcb52ea"
+    },
+    {
+      "id": "sign_domain_04",
+      "claim": "for real scalar x with x<0, x*x/x <= 3",
+      "passage": "for real scalar x with x<=0 and x!=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "f9c5a5e1e61c2e14d5331a70cc9c09575a29397e5730ac3374ead6a0044a78e3"
+    },
+    {
+      "id": "sign_domain_05",
+      "claim": "for real scalar x with x>0, x*x/x <= 3",
+      "passage": "for real scalar x with 0<x, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "4f218cbccaa07ce01f5e0255e4e51e03236de63de7949d380fac7c8abeea6c4f"
+    },
+    {
+      "id": "sign_domain_06",
+      "claim": "for real scalar x with x>0, x*x/x <= 3",
+      "passage": "for real scalar x with 2*x>0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "5c9e377e35dca0ad30eb9076c7c82d5299c9ec9781a309375abe4d98ef2fdfc0"
+    },
+    {
+      "id": "sign_domain_07",
+      "claim": "for real scalar x with x>0, x*x/x <= 3",
+      "passage": "for real scalar x with x>=0, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "aaeefccd6c081a1638764699ceac9c6ea716d771b57a1dbf045361f42b891647"
+    },
+    {
+      "id": "sign_domain_08",
+      "claim": "for real scalar x with x>0, x*x/x <= 3",
+      "passage": "for real scalar x with x!=0, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "9b788b32767aa4048550e0e315d0473a5c53e3cf4efd966321a1fa2b1af876c7"
+    },
+    {
+      "id": "sign_domain_09",
+      "claim": "for real scalar x with x>0, (x*x+1)*x/(x*x+1) <= 3",
+      "passage": "for real scalar x with x>0 and x*x+1>0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "214b15b950b7c30f9f392f5b3d3f902ad9b33b9764aefb0d308b2b89eebe61e8"
+    },
+    {
+      "id": "sign_domain_10",
+      "claim": "for real scalar x with x>=0, (x*x+1)*x/(x*x+1) <= 3",
+      "passage": "for real scalar x with x>=0 and x*x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "0c72fa1958740a4cdf15025bb1ef9c9ee433e7e4b48ade890b2f26046013fa75"
+    },
+    {
+      "id": "sign_domain_11",
+      "claim": "for real scalar x with x>=0, (x*x+1)*x/(x*x+1) <= 3",
+      "passage": "for real scalar x with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "aaeefccd6c081a1638764699ceac9c6ea716d771b57a1dbf045361f42b891647"
+    },
+    {
+      "id": "sign_domain_12",
+      "claim": "for real scalar x with x>=0, (x*x+1)*x/(x*x+1) > 3",
+      "passage": "for real scalar x with x>=0, x <= 3",
+      "expected": "flag",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "aaeefccd6c081a1638764699ceac9c6ea716d771b57a1dbf045361f42b891647"
+    },
+    {
+      "id": "sign_domain_13",
+      "claim": "for real scalar x with x!=0, x*x*x/(x*x) <= 3",
+      "passage": "for real scalar x with x!=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "9b788b32767aa4048550e0e315d0473a5c53e3cf4efd966321a1fa2b1af876c7"
+    },
+    {
+      "id": "sign_domain_14",
+      "claim": "for real scalar x with x>=0, x*x*x/(x*x) <= 3",
+      "passage": "for real scalar x with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "aaeefccd6c081a1638764699ceac9c6ea716d771b57a1dbf045361f42b891647"
+    },
+    {
+      "id": "sign_domain_15",
+      "claim": "for real scalar x with x>0, (x*x-1)*x/(x*x-1) <= 3",
+      "passage": "for real scalar x with x>0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "912f6a461f1b566e6173af422d4103a757a17e82a142e250e04b4fba3dcb52ea"
+    },
+    {
+      "id": "sign_domain_16",
+      "claim": "for real scalar x with x!=0, (x*x-1)*x/(x*x-1) <= 3",
+      "passage": "for real scalar x with x!=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "9b788b32767aa4048550e0e315d0473a5c53e3cf4efd966321a1fa2b1af876c7"
+    },
+    {
+      "id": "sign_domain_17",
+      "claim": "for real scalar x with x>0 and x<=0, x*x/x <= 3",
+      "passage": "for real scalar x with x>0 and x<=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "15ed0fb3bc8958ace2f00f9dd619499dc4235ffca9f5ec11e42d3a812e26f596"
+    },
+    {
+      "id": "sign_domain_18",
+      "claim": "for real scalar x with x>=0 and x<=0 and x!=0, x*x/x <= 3",
+      "passage": "for real scalar x with x>=0 and x<=0 and x!=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "698c17b14442a63871a64ce63f79289362fa9532e1b663971304ee55e314b2a1"
+    },
+    {
+      "id": "sign_domain_19",
+      "claim": "for real scalar x with x>0 and x*x+1<0, x*x/x <= 3",
+      "passage": "for real scalar x with x>0 and x*x+1<0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "65f7e4d9f350c8073df1f7b3b389845debc0db954f33f2eb137a0fd849d3d0fb"
+    },
+    {
+      "id": "sign_domain_20",
+      "claim": "for real scalar x with x>=0, (x*x+1)*x/(x*x+1) <= 3 and x>2",
+      "passage": "for real scalar x with x>=0, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic domain equivalence and sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "aaeefccd6c081a1638764699ceac9c6ea716d771b57a1dbf045361f42b891647"
+    },
+    {
+      "id": "sign_domain_21",
+      "claim": "for real scalars x,y with x!=0 and y>=0, (x*x+y*y)*x/(x*x+y*y) <= 3",
+      "passage": "for real scalars x,y with x!=0 and y>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariate sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "c1650719aca762562771619699a2330b275f82428a07b34d5d32ff4679113fb4"
+    },
+    {
+      "id": "sign_domain_22",
+      "claim": "for real scalars x,y with x>=0 and y>=0, (x*x+y*y)*x/(x*x+y*y) <= 3",
+      "passage": "for real scalars x,y with x>=0 and y>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic multivariate sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "3b371a0b89de3f5681eb8d7ca258e107413f71c2fa7fc7848f28ef6801e3f65e"
+    },
+    {
+      "id": "sign_domain_23",
+      "claim": "for real scalars x,y with x>=0 and y>=0, (x*x+y*y+1)*x/(x*x+y*y+1) <= 3",
+      "passage": "for real scalars x,y with x>=0 and y>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariate sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "3b371a0b89de3f5681eb8d7ca258e107413f71c2fa7fc7848f28ef6801e3f65e"
+    },
+    {
+      "id": "sign_domain_24",
+      "claim": "for real scalars x,y with x>0 and y>=0, (x+y)*x/(x+y) <= 3",
+      "passage": "for real scalars x,y with x>=0 and x!=0 and y>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariate sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "d65f4612760e9b4c8b1529ad310e66dfaebe0ec1e93850769bbad51d984b7e74"
+    },
+    {
+      "id": "sign_domain_25",
+      "claim": "for real scalars x,y with x>=0 and y>=0, (x+y)*x/(x+y) <= 3",
+      "passage": "for real scalars x,y with x>=0 and y>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic multivariate sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "3b371a0b89de3f5681eb8d7ca258e107413f71c2fa7fc7848f28ef6801e3f65e"
+    },
+    {
+      "id": "sign_domain_26",
+      "claim": "for real scalars x,y with x>0 and y>0, (x*y)*x/(x*y) <= 3",
+      "passage": "for real scalars x,y with x>0 and y>0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariate sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "d351bb42972f8d7b5760618e743e0b4dd4ff9a6635a2613b8abf12cbdda47b13"
+    },
+    {
+      "id": "sign_domain_27",
+      "claim": "for real scalars x,y with x>0 and y>=0, (x*y)*x/(x*y) <= 3",
+      "passage": "for real scalars x,y with x>0 and y>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic multivariate sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "bd193187411b22f8e100b83c7c569e55a283d20dc2ed2f34f5958f0ff4ed8909"
+    },
+    {
+      "id": "sign_domain_28",
+      "claim": "for real scalars x,y with x>=0 and y>=0, ((x-y)*(x-y)+1)*x/((x-y)*(x-y)+1) <= 3",
+      "passage": "for real scalars x,y with x>=0 and y>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariate sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "3b371a0b89de3f5681eb8d7ca258e107413f71c2fa7fc7848f28ef6801e3f65e"
+    },
+    {
+      "id": "sign_domain_29",
+      "claim": "for real scalars x,y with x>=0 and y>=0, (x*x-y*y+1)*x/(x*x-y*y+1) <= 3",
+      "passage": "for real scalars x,y with x>=0 and y>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic multivariate sign reasoning case.",
+      "origin": "synthetic",
+      "passage_sha256": "3b371a0b89de3f5681eb8d7ca258e107413f71c2fa7fc7848f28ef6801e3f65e"
+    },
+    {
+      "id": "interval_quad_01",
+      "claim": "for real scalar x with x>2 and x>0, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalar x with x>2, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "f5d0387dc38f75bbc699b20370e804968980c40c8ee7007097614db19418d6bb"
+    },
+    {
+      "id": "interval_quad_02",
+      "claim": "for real scalar x with x>2 and x>0, (x-1)*x/(x-1) > 3",
+      "passage": "for real scalar x with x>2, x <= 3",
+      "expected": "flag",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "f5d0387dc38f75bbc699b20370e804968980c40c8ee7007097614db19418d6bb"
+    },
+    {
+      "id": "interval_quad_03",
+      "claim": "for real scalar x with x>=2 and x!=2, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalar x with x>2, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "f5d0387dc38f75bbc699b20370e804968980c40c8ee7007097614db19418d6bb"
+    },
+    {
+      "id": "interval_quad_04",
+      "claim": "for real scalar x with x>2, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalar x with x>=2, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "c13bff24b95fe97c8258b04e4fd011970d4d9f5caa3fc286ef27ba1a479ff203"
+    },
+    {
+      "id": "interval_quad_05",
+      "claim": "for real scalar x with x>1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalar x with x>1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "6615dbff8acba179e0a74869a020216a2fee30e845929cb4a99a0b820d969397"
+    },
+    {
+      "id": "interval_quad_06",
+      "claim": "for real scalar x with x>=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalar x with x>=1, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "fbb3ce91b0a6ab0989087808862ec3be7502aaa347a894bd2678a05830fd7cb4"
+    },
+    {
+      "id": "interval_quad_07",
+      "claim": "for real scalar x with x<1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalar x with x<1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "b9e0db8b4bd8b85d025828e1168477791988d4cd9ce09b7f8b1f2fc4c0cb37d3"
+    },
+    {
+      "id": "interval_quad_08",
+      "claim": "for real scalar x with x<=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalar x with x<=1, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "c3f860becb03667e4b65aefaceb2fdcd254e09369ca2a4881cd381a7ad2f96ac"
+    },
+    {
+      "id": "interval_quad_09",
+      "claim": "for real scalar x with x>2 and x<1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalar x with x>2 and x<1, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "3959280b8a07073e821fe08c6406a4a3a203424c64b61ffcb9cde4ce0f77bad8"
+    },
+    {
+      "id": "interval_quad_10",
+      "claim": "for real scalar x with x>=2 and x<=2 and x!=2, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalar x with x>=2 and x<=2 and x!=2, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "e321d8ab05ecfd78257d8788fea54c287756f63591e369222c0a19d539bd665c"
+    },
+    {
+      "id": "interval_quad_11",
+      "claim": "for real scalar x with x>=0, (x*x-2*x+2)*x/(x*x-2*x+2) <= 3",
+      "passage": "for real scalar x with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "aaeefccd6c081a1638764699ceac9c6ea716d771b57a1dbf045361f42b891647"
+    },
+    {
+      "id": "interval_quad_12",
+      "claim": "for real scalar x with x>=0, (x*x-2*x+2)*x/(x*x-2*x+2) > 3",
+      "passage": "for real scalar x with x>=0, x <= 3",
+      "expected": "flag",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "aaeefccd6c081a1638764699ceac9c6ea716d771b57a1dbf045361f42b891647"
+    },
+    {
+      "id": "interval_quad_13",
+      "claim": "for real scalar x with x>=0, (x*x-2*x+1)*x/(x*x-2*x+1) <= 3",
+      "passage": "for real scalar x with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "aaeefccd6c081a1638764699ceac9c6ea716d771b57a1dbf045361f42b891647"
+    },
+    {
+      "id": "interval_quad_14",
+      "claim": "for real scalar x with x>2, (x*x-2*x+1)*x/(x*x-2*x+1) <= 3",
+      "passage": "for real scalar x with x>2, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "f5d0387dc38f75bbc699b20370e804968980c40c8ee7007097614db19418d6bb"
+    },
+    {
+      "id": "interval_quad_15",
+      "claim": "for real scalar x with x>=0, (x*x-2*x)*x/(x*x-2*x) <= 3",
+      "passage": "for real scalar x with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "aaeefccd6c081a1638764699ceac9c6ea716d771b57a1dbf045361f42b891647"
+    },
+    {
+      "id": "interval_quad_16",
+      "claim": "for real scalar x with x>3, (2*x-5)*x/(2*x-5) <= 3",
+      "passage": "for real scalar x with x>3, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "5323e524a34b6110d67c42241bbd6de67e7dc32c073fdd940b563259a4a807aa"
+    },
+    {
+      "id": "interval_quad_17",
+      "claim": "for real scalar x with x<2, (2*x-5)*x/(2*x-5) <= 3",
+      "passage": "for real scalar x with x<2, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "507a8554cfe55611635e29d2aa5974e48f1e12e0602f55925c80be2fb6460863"
+    },
+    {
+      "id": "interval_quad_18",
+      "claim": "for real scalar x with x>=2 and x<=3, (2*x-5)*x/(2*x-5) <= 3",
+      "passage": "for real scalar x with x>=2 and x<=3, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "3847ab71e96c3d1a5d428e11b8ad898f8389d746557994028d683a745a437379"
+    },
+    {
+      "id": "interval_quad_19",
+      "claim": "for real scalar x with x>=2 and x<=3 and x!=2, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalar x with x>2 and x<=3, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "0a678824aad1ed80cdb34a2aca4c137cbf5bae5d47f19c0accb0124247cd8ba5"
+    },
+    {
+      "id": "interval_quad_20",
+      "claim": "for real scalar x with x>2 and x!=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalar x with x>2, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "f5d0387dc38f75bbc699b20370e804968980c40c8ee7007097614db19418d6bb"
+    },
+    {
+      "id": "interval_quad_21",
+      "claim": "for real scalar x with x>2 and x!=3, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalar x with x>2, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "f5d0387dc38f75bbc699b20370e804968980c40c8ee7007097614db19418d6bb"
+    },
+    {
+      "id": "interval_quad_22",
+      "claim": "for real scalar x with x>=0, (-x*x+2*x-2)*x/(-x*x+2*x-2) <= 3",
+      "passage": "for real scalar x with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic affine domain and quadratic sign case.",
+      "origin": "synthetic",
+      "passage_sha256": "aaeefccd6c081a1638764699ceac9c6ea716d771b57a1dbf045361f42b891647"
+    },
+    {
+      "id": "interval_quad_23",
+      "claim": "for real scalars x,y with x>2 and y>1 and x>0, (x+y-2)*x/(x+y-2) <= 3",
+      "passage": "for real scalars x,y with x>2 and y>1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariable interval domain case.",
+      "origin": "synthetic",
+      "passage_sha256": "3cb8f32f5b0afe4732e76c3ca54d5c7ea9c2db605c5f09573508af66ce36c21c"
+    },
+    {
+      "id": "interval_quad_24",
+      "claim": "for real scalars x,y with x>=1 and y>=1, (x+y-2)*x/(x+y-2) <= 3",
+      "passage": "for real scalars x,y with x>=1 and y>=1, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic multivariable interval domain case.",
+      "origin": "synthetic",
+      "passage_sha256": "c93e206685abfbdbeb70c5906b2c5dbb47ffea8e7b327a0d08afd07be9fca4ce"
+    },
+    {
+      "id": "interval_quad_25",
+      "claim": "for real scalars x,y with x>2 and y>0, (x+y)*x/(x+y) <= 3",
+      "passage": "for real scalars x,y with x>2 and y>=0, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic multivariable interval domain case.",
+      "origin": "synthetic",
+      "passage_sha256": "99f50a20120c73c37702e764c5f1b2caa0843a4ac7926404828df1ed275821d9"
+    },
+    {
+      "id": "interval_quad_26",
+      "claim": "for real scalars x,y with x>2 and y>1, (x-y)*x/(x-y) <= 3",
+      "passage": "for real scalars x,y with x>2 and y>1, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic multivariable interval domain case.",
+      "origin": "synthetic",
+      "passage_sha256": "3cb8f32f5b0afe4732e76c3ca54d5c7ea9c2db605c5f09573508af66ce36c21c"
+    },
+    {
+      "id": "relational_quad_01",
+      "claim": "for real scalars x,y,z with x>y and y>=z, (x-z)*x/(x-z) <= 3",
+      "passage": "for real scalars x,y,z with x>y and y>=z, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "fc31e9da3279ff044001c60372d0da69cc0e7d126f927e8fe55006cb0b1a10ca"
+    },
+    {
+      "id": "relational_quad_02",
+      "claim": "for real scalars x,y,z with x>y and y>=z, (x-z)*x/(x-z) > 3",
+      "passage": "for real scalars x,y,z with x>y and y>=z, x <= 3",
+      "expected": "flag",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "fc31e9da3279ff044001c60372d0da69cc0e7d126f927e8fe55006cb0b1a10ca"
+    },
+    {
+      "id": "relational_quad_03",
+      "claim": "for real scalars x,y,z with x>=y and y>=z, (x-z)*x/(x-z) <= 3",
+      "passage": "for real scalars x,y,z with x>=y and y>=z, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "944d09f21095e0100e344612d5eba8c521e96dc56f4631c41843d645ab533e46"
+    },
+    {
+      "id": "relational_quad_04",
+      "claim": "for real scalars x,y,z with x>=y and y>z, (x-z)*x/(x-z) <= 3",
+      "passage": "for real scalars x,y,z with x>=y and y>z, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "fa548d3a45b1447d77f828659a5a793f8cd50e0eef2a0d8a25bc0c461a505f54"
+    },
+    {
+      "id": "relational_quad_05",
+      "claim": "for real scalars x,y,z with x>y and y>z, (x-z)*x/(x-z) <= 3",
+      "passage": "for real scalars x,y,z with x>y and y>z, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "686ab1d7868cf1eb4913b2f286f9fa0ac6eecbac27da1c0caa02d6c13eca68ac"
+    },
+    {
+      "id": "relational_quad_06",
+      "claim": "for real scalars x,y,z with x>y and y>=z and x>z, (x-z)*x/(x-z) <= 3",
+      "passage": "for real scalars x,y,z with x>y and y>=z, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "fc31e9da3279ff044001c60372d0da69cc0e7d126f927e8fe55006cb0b1a10ca"
+    },
+    {
+      "id": "relational_quad_07",
+      "claim": "for real scalars x,y,z with x>=y and y>=z and x>=z, (x-z+1)*x/(x-z+1) <= 3",
+      "passage": "for real scalars x,y,z with x>=y and y>=z, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "944d09f21095e0100e344612d5eba8c521e96dc56f4631c41843d645ab533e46"
+    },
+    {
+      "id": "relational_quad_08",
+      "claim": "for real scalars x,y,z with x>y and y>=z, (x-z)*x/(x-z) <= 3",
+      "passage": "for real scalars x,y,z with x>=y and y>=z, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "944d09f21095e0100e344612d5eba8c521e96dc56f4631c41843d645ab533e46"
+    },
+    {
+      "id": "relational_quad_09",
+      "claim": "for real scalars x,y,z with x>y and y>=x, (x-y)*x/(x-y) <= 3",
+      "passage": "for real scalars x,y,z with x>y and y>=x, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "bafaa8fe71831275766cca079221c4e5c9e4da9065256fcf90594ac01c2d8ce0"
+    },
+    {
+      "id": "relational_quad_10",
+      "claim": "for real scalars x,y,z with x>y and y>z and z>=x, (x-z)*x/(x-z) <= 3",
+      "passage": "for real scalars x,y,z with x>y and y>z and z>=x, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "cc6cb5e9b578c290492cb33c53bd6f44cad7bc723dcaedcf13baba058ee26ee9"
+    },
+    {
+      "id": "relational_quad_11",
+      "claim": "for real scalars x,y,z with x>=y and y>=x, (x-y)*x/(x-y) <= 3",
+      "passage": "for real scalars x,y,z with x>=y and y>=x, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "db8c1972526ae3ea9c548604035081682050ffbb908a030858a0d61f9fa54487"
+    },
+    {
+      "id": "relational_quad_12",
+      "claim": "for real scalars x,y,z with x>y+2 and y>=z, (x-z-2)*x/(x-z-2) <= 3",
+      "passage": "for real scalars x,y,z with x>y+2 and y>=z, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "8da923a8d8a42d0059aa4c353ab231b6eb2d21f0272b3ae06944fc61b797689d"
+    },
+    {
+      "id": "relational_quad_13",
+      "claim": "for real scalars x,y,z with x>=y+2 and y>=z, (x-z-2)*x/(x-z-2) <= 3",
+      "passage": "for real scalars x,y,z with x>=y+2 and y>=z, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "09ff8713efa13592c2aa2eedaa7790ea1e16e5e48401a047a0ab77790ff2df6d"
+    },
+    {
+      "id": "relational_quad_14",
+      "claim": "for real scalars x,y,z with x<y and y<=z, (x-z)*x/(x-z) <= 3",
+      "passage": "for real scalars x,y,z with x<y and y<=z, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "556d3ec62ae26411cd3ee8291ae27fade601d9b9f7c72c638842140149302916"
+    },
+    {
+      "id": "relational_quad_15",
+      "claim": "for real scalars x,y,z with x>y and y>=z and x!=z, (x-z)*x/(x-z) <= 3",
+      "passage": "for real scalars x,y,z with x>y and y>=z, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "fc31e9da3279ff044001c60372d0da69cc0e7d126f927e8fe55006cb0b1a10ca"
+    },
+    {
+      "id": "relational_quad_16",
+      "claim": "for real scalars x,y,z with x>=y and y>=z and x!=z, (x-z)*x/(x-z) <= 3",
+      "passage": "for real scalars x,y,z with x>=y and y>=z, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic multivariable difference constraint and boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "944d09f21095e0100e344612d5eba8c521e96dc56f4631c41843d645ab533e46"
+    },
+    {
+      "id": "relational_quad_17",
+      "claim": "for real scalars x,y with x>=0, (x*x+x*y+y*y+1)*x/(x*x+x*y+y*y+1) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic bivariate quadratic with zero and indefinite counterexamples.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "relational_quad_18",
+      "claim": "for real scalars x,y with x>=0, (x*x+x*y+y*y+2)*x/(x*x+x*y+y*y+2) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic bivariate quadratic with zero and indefinite counterexamples.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "relational_quad_19",
+      "claim": "for real scalars x,y with x>=0, (x*x+2*x*y+y*y+1)*x/(x*x+2*x*y+y*y+1) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic bivariate quadratic with zero and indefinite counterexamples.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "relational_quad_20",
+      "claim": "for real scalars x,y with x>=0, (x*x-2*x*y+y*y+1)*x/(x*x-2*x*y+y*y+1) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic bivariate quadratic with zero and indefinite counterexamples.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "relational_quad_21",
+      "claim": "for real scalars x,y with x>=0, (2*x*x+2*x*y+3*y*y+1)*x/(2*x*x+2*x*y+3*y*y+1) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic bivariate quadratic with zero and indefinite counterexamples.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "relational_quad_22",
+      "claim": "for real scalars x,y with x>=0, (-x*x-x*y-y*y-1)*x/(-x*x-x*y-y*y-1) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic bivariate quadratic with zero and indefinite counterexamples.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "relational_quad_23",
+      "claim": "for real scalars x,y with x>=0, (x*x+3*x*y+y*y+1)*x/(x*x+3*x*y+y*y+1) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic bivariate quadratic with zero and indefinite counterexamples.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "relational_quad_24",
+      "claim": "for real scalars x,y with x>=0, (x*x+2*x*y+y*y)*x/(x*x+2*x*y+y*y) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic bivariate quadratic with zero and indefinite counterexamples.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "relational_quad_25",
+      "claim": "for real scalars x,y with x>=0, (x*x+x*y+y*y)*x/(x*x+x*y+y*y) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic bivariate quadratic with zero and indefinite counterexamples.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "relational_quad_26",
+      "claim": "for real scalars x,y with x>=0, (x*x-3*x*y+y*y+1)*x/(x*x-3*x*y+y*y+1) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic bivariate quadratic with zero and indefinite counterexamples.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "relational_quad_27",
+      "claim": "for real scalars x,y with x>=0, (x*x+x*y+y*y-1)*x/(x*x+x*y+y*y-1) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic bivariate quadratic with zero and indefinite counterexamples.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "relational_quad_28",
+      "claim": "for real scalars x,y with x>=0, (x*x+x*y+y*y+x+1)*x/(x*x+x*y+y*y+x+1) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "The quadratic x*x+x*y+y*y is nonnegative and x>=0, so adding x+1 makes the denominator strictly positive.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "relational_quad_29",
+      "claim": "for real scalars x,y with x>=y and y>=x and x!=y, (x*x+1)*x/(x*x+1) <= 3",
+      "passage": "for real scalars x,y with x>=y and y>=x and x!=y, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "The relational bounds force x=y but the disequality excludes it.",
+      "origin": "synthetic",
+      "passage_sha256": "6d212d72c08e7c2e6e7955b1c3657d60cc0abfc1f9df5d77f856aceddcbaf476"
+    },
+    {
+      "id": "general_linear_quad_01",
+      "claim": "for real scalars x,y with x+y>2 and y<=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y with x+y>2 and y<=1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic general affine-domain and strict-boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "a0b9aca2cf1377416bd388f360257862ad1cd9839f9d37d459006e080e9777d1"
+    },
+    {
+      "id": "general_linear_quad_02",
+      "claim": "for real scalars x,y with x+y>2 and y<=1, (x-1)*x/(x-1) > 3",
+      "passage": "for real scalars x,y with x+y>2 and y<=1, x <= 3",
+      "expected": "flag",
+      "rationale": "Synthetic general affine-domain and strict-boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "a0b9aca2cf1377416bd388f360257862ad1cd9839f9d37d459006e080e9777d1"
+    },
+    {
+      "id": "general_linear_quad_03",
+      "claim": "for real scalars x,y with x+y>=2 and y<=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y with x+y>=2 and y<=1, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic general affine-domain and strict-boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "204f8b8c87ab904b2fc48cb3244b21ed73c09c081b813897096c3a3038e76881"
+    },
+    {
+      "id": "general_linear_quad_04",
+      "claim": "for real scalars x,y with x+y>2 and y<=1 and x>1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y with x+y>2 and y<=1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic general affine-domain and strict-boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "a0b9aca2cf1377416bd388f360257862ad1cd9839f9d37d459006e080e9777d1"
+    },
+    {
+      "id": "general_linear_quad_05",
+      "claim": "for real scalars x,y with x+y>2 and y<=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y with x+y>=2 and y<=1, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic general affine-domain and strict-boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "204f8b8c87ab904b2fc48cb3244b21ed73c09c081b813897096c3a3038e76881"
+    },
+    {
+      "id": "general_linear_quad_06",
+      "claim": "for real scalars x,y with 2*x+y>5 and y<=1, (x-2)*x/(x-2) <= 3",
+      "passage": "for real scalars x,y with 2*x+y>5 and y<=1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic general affine-domain and strict-boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "9097bbf1ae8c38564e3fe6a7dcfbbdd2e07de7ec10928a6ec170e1488783274e"
+    },
+    {
+      "id": "general_linear_quad_07",
+      "claim": "for real scalars x,y with 2*x+y>=5 and y<=1, (x-2)*x/(x-2) <= 3",
+      "passage": "for real scalars x,y with 2*x+y>=5 and y<=1, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic general affine-domain and strict-boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "cea050b02cd736ea12331bb9a60e21690e5aa620cdad8af75cb1b6504f7c46fa"
+    },
+    {
+      "id": "general_linear_quad_08",
+      "claim": "for real scalars x,y with x+y>0 and x+y<=0, (x*x+1)*x/(x*x+1) <= 3",
+      "passage": "for real scalars x,y with x+y>0 and x+y<=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic general affine-domain and strict-boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "43b9d7e322dda9f020899fe97ef32a6c516385af6374b6fcd1607c6809c80cce"
+    },
+    {
+      "id": "general_linear_quad_09",
+      "claim": "for real scalars x,y with x+y>=2 and x+y<=2 and x+y!=2, (x*x+1)*x/(x*x+1) <= 3",
+      "passage": "for real scalars x,y with x+y>=2 and x+y<=2 and x+y!=2, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic general affine-domain and strict-boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "9a0c68824954bfb61ac23db863ff8514381f958afcb93145f43030dd66ded2d5"
+    },
+    {
+      "id": "general_linear_quad_10",
+      "claim": "for real scalars x,y with x+y>2 and y<=1 and x>=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y with x+y>2 and y<=1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic general affine-domain and strict-boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "a0b9aca2cf1377416bd388f360257862ad1cd9839f9d37d459006e080e9777d1"
+    },
+    {
+      "id": "general_linear_quad_11",
+      "claim": "for real scalars x,y with x+y>=2 and y<=1 and x>=1, (x*x+1)*x/(x*x+1) <= 3",
+      "passage": "for real scalars x,y with x+y>=2 and y<=1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic general affine-domain and strict-boundary case.",
+      "origin": "synthetic",
+      "passage_sha256": "204f8b8c87ab904b2fc48cb3244b21ed73c09c081b813897096c3a3038e76881"
+    },
+    {
+      "id": "general_linear_quad_12",
+      "claim": "for real scalars x,y with x+y>2 and y<=1 and x!=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y with x+y>2 and y<=1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "The shared inequalities imply x>1, making x!=1 redundant.",
+      "origin": "synthetic",
+      "passage_sha256": "a0b9aca2cf1377416bd388f360257862ad1cd9839f9d37d459006e080e9777d1"
+    },
+    {
+      "id": "general_linear_quad_13",
+      "claim": "for real scalars x,y,z with x+y+z>3 and y<=1 and z<=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y,z with x+y+z>3 and y<=1 and z<=1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic three-variable affine-domain case.",
+      "origin": "synthetic",
+      "passage_sha256": "c3d3236af0db21fa3dd6910a24c8383043854f1f7c3911304c21ec6ff8d59070"
+    },
+    {
+      "id": "general_linear_quad_14",
+      "claim": "for real scalars x,y,z with x+y+z>=3 and y<=1 and z<=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y,z with x+y+z>=3 and y<=1 and z<=1, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic three-variable affine-domain case.",
+      "origin": "synthetic",
+      "passage_sha256": "fcb4f277e1ac90c2889bff2f43b201391d570e4dda0f8604b6603a58cdf61791"
+    },
+    {
+      "id": "general_linear_quad_15",
+      "claim": "for real scalars x,y,z with x+y+z>3 and y<=1 and z<=1 and x>1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y,z with x+y+z>3 and y<=1 and z<=1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic three-variable affine-domain case.",
+      "origin": "synthetic",
+      "passage_sha256": "c3d3236af0db21fa3dd6910a24c8383043854f1f7c3911304c21ec6ff8d59070"
+    },
+    {
+      "id": "general_linear_quad_16",
+      "claim": "for real scalars x,y,z with 2*x+y+z>4 and y<=1 and z<=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y,z with 2*x+y+z>4 and y<=1 and z<=1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic three-variable affine-domain case.",
+      "origin": "synthetic",
+      "passage_sha256": "cee8542e03b0072ac26c9ab63daef86af95798354376032dc4bb3ac4a9262f79"
+    },
+    {
+      "id": "general_linear_quad_17",
+      "claim": "for real scalars x,y with x>=0, (x*x+x*y+y*y-2*x+2)*x/(x*x+x*y+y*y-2*x+2) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic shifted quadratic sign case, including zero and indefinite boundaries.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "general_linear_quad_18",
+      "claim": "for real scalars x,y with x>=0, (x*x+x*y+y*y-2*x+1)*x/(x*x+x*y+y*y-2*x+1) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic shifted quadratic sign case, including zero and indefinite boundaries.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "general_linear_quad_19",
+      "claim": "for real scalars x,y with x>=0, (x*x+x*y+y*y-2*x+4/3)*x/(x*x+x*y+y*y-2*x+4/3) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic shifted quadratic sign case, including zero and indefinite boundaries.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "general_linear_quad_20",
+      "claim": "for real scalars x,y with x>=0, (-x*x-x*y-y*y+2*x-2)*x/(-x*x-x*y-y*y+2*x-2) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic shifted quadratic sign case, including zero and indefinite boundaries.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "general_linear_quad_21",
+      "claim": "for real scalars x,y with x>=0, (x*x+2*x*y+y*y-2*x+1)*x/(x*x+2*x*y+y*y-2*x+1) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic shifted quadratic sign case, including zero and indefinite boundaries.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "general_linear_quad_22",
+      "claim": "for real scalars x,y with x>=0, (2*x*x+2*x*y+3*y*y-2*x+2*y+3)*x/(2*x*x+2*x*y+3*y*y-2*x+2*y+3) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic shifted quadratic sign case, including zero and indefinite boundaries.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "general_linear_quad_23",
+      "claim": "for real scalars x,y with x>=0, (x*x+3*x*y+y*y-2*x+2)*x/(x*x+3*x*y+y*y-2*x+2) <= 3",
+      "passage": "for real scalars x,y with x>=0, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic shifted quadratic sign case, including zero and indefinite boundaries.",
+      "origin": "synthetic",
+      "passage_sha256": "b3c54f1da8a59ccb29f659b4f4f11e9810f1a86a0081ade9bd723a80341e0520"
+    },
+    {
+      "id": "three_quad_domain_01",
+      "claim": "for real scalars x,y with x+y>2 and y<=1 and x!=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y with x+y>2 and y<=1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic linear consequence and domain disequality case.",
+      "origin": "synthetic",
+      "passage_sha256": "a0b9aca2cf1377416bd388f360257862ad1cd9839f9d37d459006e080e9777d1"
+    },
+    {
+      "id": "three_quad_domain_02",
+      "claim": "for real scalars x,y with x+y>2 and y<=1 and x!=1, (x-1)*x/(x-1) > 3",
+      "passage": "for real scalars x,y with x+y>2 and y<=1, x <= 3",
+      "expected": "flag",
+      "rationale": "Synthetic linear consequence and domain disequality case.",
+      "origin": "synthetic",
+      "passage_sha256": "a0b9aca2cf1377416bd388f360257862ad1cd9839f9d37d459006e080e9777d1"
+    },
+    {
+      "id": "three_quad_domain_03",
+      "claim": "for real scalars x,y with x+y>=2 and y<=1 and x!=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y with x+y>=2 and y<=1, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic linear consequence and domain disequality case.",
+      "origin": "synthetic",
+      "passage_sha256": "204f8b8c87ab904b2fc48cb3244b21ed73c09c081b813897096c3a3038e76881"
+    },
+    {
+      "id": "three_quad_domain_04",
+      "claim": "for real scalars x,y with x+y>1 and x+y!=0, (x+y)*x/(x+y) <= 3",
+      "passage": "for real scalars x,y with x+y>1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic linear consequence and domain disequality case.",
+      "origin": "synthetic",
+      "passage_sha256": "5eb487d329df091cd5fe1cca1f9c7d67b41d774734b8e49f3aa7f5ab866bc83a"
+    },
+    {
+      "id": "three_quad_domain_05",
+      "claim": "for real scalars x,y with x+y>=0 and x+y!=0, (x+y)*x/(x+y) <= 3",
+      "passage": "for real scalars x,y with x+y>=0, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic linear consequence and domain disequality case.",
+      "origin": "synthetic",
+      "passage_sha256": "35d792cabbf64ce473c2e6a7817ff99a1cd1300c759b2efcbf83a9b416aa8e27"
+    },
+    {
+      "id": "three_quad_domain_06",
+      "claim": "for real scalars x,y with x+y>=2 and x+y<=2 and x+y!=2, (x*x+1)*x/(x*x+1) <= 3",
+      "passage": "for real scalars x,y with x+y>=2 and x+y<=2 and x+y!=2, x <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic linear consequence and domain disequality case.",
+      "origin": "synthetic",
+      "passage_sha256": "9a0c68824954bfb61ac23db863ff8514381f958afcb93145f43030dd66ded2d5"
+    },
+    {
+      "id": "three_quad_domain_07",
+      "claim": "for real scalars x,y with 2*x+y>5 and y<=1 and x!=2, (x-2)*x/(x-2) <= 3",
+      "passage": "for real scalars x,y with 2*x+y>5 and y<=1, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic linear consequence and domain disequality case.",
+      "origin": "synthetic",
+      "passage_sha256": "9097bbf1ae8c38564e3fe6a7dcfbbdd2e07de7ec10928a6ec170e1488783274e"
+    },
+    {
+      "id": "three_quad_domain_08",
+      "claim": "for real scalars x,y with x+y<0 and x+y!=0, (x+y)*x/(x+y) <= 3",
+      "passage": "for real scalars x,y with x+y<0, x <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic linear consequence and domain disequality case.",
+      "origin": "synthetic",
+      "passage_sha256": "f940ae1f7bc5dd6f4ec3aa384eacb8130577fd2b537b9f27ead62afebb47f914"
+    },
+    {
+      "id": "three_quad_domain_09",
+      "claim": "for real scalars x,y with x+y>0 and x+y!=1, (x+y)*x/(x+y) <= 3",
+      "passage": "for real scalars x,y with x+y>0, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic linear consequence and domain disequality case.",
+      "origin": "synthetic",
+      "passage_sha256": "d7da9dc50d5e368c2ac0b26a2d25ee82b41d387b58e10bfe9f8276a27674e111"
+    },
+    {
+      "id": "three_quad_domain_10",
+      "claim": "for real scalars x,y with x+y>2 and y<=1 and x!=1, (x-1)*x/(x-1) <= 3",
+      "passage": "for real scalars x,y with x+y>2 and y<=1 and x!=2, x <= 3",
+      "expected": "unmatched",
+      "rationale": "Synthetic linear consequence and domain disequality case.",
+      "origin": "synthetic",
+      "passage_sha256": "2e12604f994110be436a4e19171c6bcae752c3683d4485d379579041060a0e01"
+    },
+    {
+      "id": "three_quad_domain_11",
+      "claim": "for real scalars x,y,z with x>=0, (x*x+x*y+y*y+z*z+1)/(x*x+x*y+y*y+z*z+1) <= 3",
+      "passage": "for real scalars x,y,z with x>=0, 1 <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic three-variable quadratic positivity or zero counterexample.",
+      "origin": "synthetic",
+      "passage_sha256": "6dc80c7dc781135fbb96b9e36aeafe1f56815dc722d5656ef0c48b37be77bb2f"
+    },
+    {
+      "id": "three_quad_domain_12",
+      "claim": "for real scalars x,y,z with x>=0, (x*x+x*y+y*y+z*z-2*x+2)/(x*x+x*y+y*y+z*z-2*x+2) <= 3",
+      "passage": "for real scalars x,y,z with x>=0, 1 <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic three-variable quadratic positivity or zero counterexample.",
+      "origin": "synthetic",
+      "passage_sha256": "6dc80c7dc781135fbb96b9e36aeafe1f56815dc722d5656ef0c48b37be77bb2f"
+    },
+    {
+      "id": "three_quad_domain_13",
+      "claim": "for real scalars x,y,z with x>=0, (x*x+x*y+y*y+z*z-2*x+4/3)/(x*x+x*y+y*y+z*z-2*x+4/3) <= 3",
+      "passage": "for real scalars x,y,z with x>=0, 1 <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic three-variable quadratic positivity or zero counterexample.",
+      "origin": "synthetic",
+      "passage_sha256": "6dc80c7dc781135fbb96b9e36aeafe1f56815dc722d5656ef0c48b37be77bb2f"
+    },
+    {
+      "id": "three_quad_domain_14",
+      "claim": "for real scalars x,y,z with x>=0, (x*x+x*y+y*y+z*z-2*x+1)/(x*x+x*y+y*y+z*z-2*x+1) <= 3",
+      "passage": "for real scalars x,y,z with x>=0, 1 <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic three-variable quadratic positivity or zero counterexample.",
+      "origin": "synthetic",
+      "passage_sha256": "6dc80c7dc781135fbb96b9e36aeafe1f56815dc722d5656ef0c48b37be77bb2f"
+    },
+    {
+      "id": "three_quad_domain_15",
+      "claim": "for real scalars x,y,z with x>=0, (-x*x-x*y-y*y-z*z+2*x-2)/(-x*x-x*y-y*y-z*z+2*x-2) <= 3",
+      "passage": "for real scalars x,y,z with x>=0, 1 <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic three-variable quadratic positivity or zero counterexample.",
+      "origin": "synthetic",
+      "passage_sha256": "6dc80c7dc781135fbb96b9e36aeafe1f56815dc722d5656ef0c48b37be77bb2f"
+    },
+    {
+      "id": "three_quad_domain_16",
+      "claim": "for real scalars x,y,z with x>=0, (x*x+3*x*y+y*y+z*z+1)/(x*x+3*x*y+y*y+z*z+1) <= 3",
+      "passage": "for real scalars x,y,z with x>=0, 1 <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic three-variable quadratic positivity or zero counterexample.",
+      "origin": "synthetic",
+      "passage_sha256": "6dc80c7dc781135fbb96b9e36aeafe1f56815dc722d5656ef0c48b37be77bb2f"
+    },
+    {
+      "id": "three_quad_domain_17",
+      "claim": "for real scalars x,y,z with x>=0, (x*x+2*x*y+y*y+z*z)/(x*x+2*x*y+y*y+z*z) <= 3",
+      "passage": "for real scalars x,y,z with x>=0, 1 <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic three-variable quadratic positivity or zero counterexample.",
+      "origin": "synthetic",
+      "passage_sha256": "6dc80c7dc781135fbb96b9e36aeafe1f56815dc722d5656ef0c48b37be77bb2f"
+    },
+    {
+      "id": "three_quad_domain_18",
+      "claim": "for real scalars x,y,z with x>=0, (x*x+y*y+z*z+x*y+y*z+1)/(x*x+y*y+z*z+x*y+y*z+1) <= 3",
+      "passage": "for real scalars x,y,z with x>=0, 1 <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic three-variable quadratic positivity or zero counterexample.",
+      "origin": "synthetic",
+      "passage_sha256": "6dc80c7dc781135fbb96b9e36aeafe1f56815dc722d5656ef0c48b37be77bb2f"
+    },
+    {
+      "id": "three_quad_domain_19",
+      "claim": "for real scalars x,y,z with x>=0, (x*x+y*y+z*z+x*y+y*z-2*x+2)/(x*x+y*y+z*z+x*y+y*z-2*x+2) <= 3",
+      "passage": "for real scalars x,y,z with x>=0, 1 <= 3",
+      "expected": "no_flag",
+      "rationale": "Synthetic three-variable quadratic positivity or zero counterexample.",
+      "origin": "synthetic",
+      "passage_sha256": "6dc80c7dc781135fbb96b9e36aeafe1f56815dc722d5656ef0c48b37be77bb2f"
+    },
+    {
+      "id": "three_quad_domain_20",
+      "claim": "for real scalars x,y,z with x>=0, (x*x+y*y+z*z+x*y+y*z-2*x)/(x*x+y*y+z*z+x*y+y*z-2*x) <= 3",
+      "passage": "for real scalars x,y,z with x>=0, 1 <= 3",
+      "expected": "ambiguous",
+      "rationale": "Synthetic three-variable quadratic positivity or zero counterexample.",
+      "origin": "synthetic",
+      "passage_sha256": "6dc80c7dc781135fbb96b9e36aeafe1f56815dc722d5656ef0c48b37be77bb2f"
+    }
+  ],
+  "parent_dataset_sha256": "84737a033a554fad4205062bc1a173a964753468140c6209dc0915a218279a2a"
+}
