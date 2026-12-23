@@ -1,0 +1,32 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.uv-cache/
+
+# Virtual environments
+.venv*/
+
+# Local scratch, editor config & runtime logs
+.vscode/
+.env
+.env.*
+*.sqlite
+*.db
+tmp/
+experiments/
+
+# Frozen held-out benchmark (kept private for unbiased final grading)
+evaluation/heldout_v1/
+
+# Large local data / models / indexes
+materials/
+models/
+indexes/
+processed/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo

@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "course-materials-rag"
+version = "0.1.0"
+description = "Local, privacy-preserving Retrieval-Augmented Generation pipeline over university course materials with layered guardrails and citation verification."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pypdf",
+    "fastembed",
+    "qdrant-client",
+    "onnxruntime",
+    "tokenizers",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "pydantic-settings>=2.4",
+    "httpx>=0.27",
+    "pypdfium2>=4.30",
+    "pillow>=10.0",
+]
+
+[project.scripts]
+ask-materials = "ask_materials:main"
+rag-api = "api.server:main"
+rag-inventory = "inventory_materials:main"
+rag-extract = "extract_materials:main"
+rag-chunk = "chunk_materials:main"
+rag-prepare-chunks = "prepare_index_chunks:main"
+rag-index = "index_chunks:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["api", "mcp_servers"]
+py-modules = [
+    "alignment_guards",
+    "ask_materials",
+    "chunk_augmenter",
+    "parser_benchmark",
+    "multimodal_parser",
+    "mcp_web_search",
+    "reranker",
+    "embedding_finetune_data",
+    "chunk_materials",
+    "citation_utils",
+    "citation_verifier",
+    "claim_evidence_selection",
+    "claim_verifier_consensus",
+    "condition_coverage",
+    "course_routing",
+    "evidence_selection",
+    "extract_materials",
+    "focused_citation_review",
+    "grounding_checks",
+    "guarded_nli_verifier",
+    "guardrails",
+    "index_chunks",
+    "ingest_incremental",
+    "inventory_materials",
+    "multivector",
+    "multivector_retrieval",
+    "observability",
+    "parent_store",
+    "paths",
+    "prepare_index_chunks",
+    "progress",
+    "retrieval_strategy",
+    "safe_math_expressions",
+    "scoped_rational_checks",
+    "symbolic_claim_guards",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts/eval"]
+testpaths = ["tests"]
